@@ -1,0 +1,44 @@
+<%- include("../../partials/header") %>
+
+<main class="dashboard-page">
+  <h1><%= title %></h1>
+
+  <% if (contactMessages.length === 0) { %>
+    <p>No contact messages have been submitted.</p>
+  <% } else { %>
+    <div class="vehicle-grid">
+      <% contactMessages.forEach((contactMessage) => { %>
+        <article class="vehicle-card">
+          <h2><%= contactMessage.subject %></h2>
+
+          <p>
+            <strong>Name:</strong>
+            <%= contactMessage.name %>
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            <%= contactMessage.email %>
+          </p>
+
+          <p>
+            <strong>Status:</strong>
+            <%= contactMessage.status %>
+          </p>
+
+          <p>
+            <strong>Message:</strong>
+            <%= contactMessage.message %>
+          </p>
+
+          <p>
+            <strong>Submitted:</strong>
+            <%= new Date(contactMessage.createdAt).toLocaleString() %>
+          </p>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</main>
+
+<%- include("../../partials/footer") %>

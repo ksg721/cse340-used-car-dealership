@@ -7,12 +7,15 @@ import {
 } from "./inventory/inventory.js";
 import { showRegistration, registerUser } from "./forms/registration.js";
 import { showLogin, loginUser, logoutUser } from "./forms/login.js";
-
 import { requireLogin, requireRole } from "../middleware/auth.js";
-
 import { employeeDashboard } from "./dashboard/employee.js";
-
 import { ownerDashboard } from "./dashboard/owner.js";
+import { body } from "express-validator";
+import {
+  showContactForm,
+  submitContactMessage,
+  employeeContactMessages,
+} from "./forms/contact.js";
 
 // Create a new router instance
 const router = Router();
@@ -32,16 +35,65 @@ router.use("/account", (req, res, next) => {
 });
 
 // Load home page styles for the home route.
-router.get("/", (req, res, next) => {
-  res.addStyle('<link rel="stylesheet" href="/css/home.css">');
+router.get(
+  "/",
+  (req, res, next) => {
+    res.addStyle('<link rel="stylesheet" href="/css/home.css">');
 
-  next();
-}, homePage);
+    next();
+  },
+  homePage,
+);
 
 // Public inventory routes
 router.get("/inventory", inventoryList);
 router.get("/inventory/category/:categoryId", inventoryByCategory);
 router.get("/inventory/:vehicleId", vehicleDetail);
+
+// Public contact routes
+router.get("/contact", showContactForm);
+
+router.post(
+  "/contact",
+  [
+    body("name")
+      .trim()
+      .notEmpty()
+      .withMessage("Name is required.")
+      .isLength({ max: 150 })
+      .withMessage("Name must be 150 characters or fewer."),
+
+    body("email")
+      .trim()
+      .normalizeEmail()
+      .isEmail()
+      .withMessage("A valid email address is required.")
+      .isLength({ max: 255 })
+      .withMessage("Email must be 255 characters or fewer."),
+
+    body("subject")
+      .trim()
+      .notEmpty()
+      .withMessage("Subject is required.")
+      .isLength({ min: 2, max: 255 })
+      .withMessage("Subject must be between 2 and 255 characters."),
+
+    body("message")
+      .trim()
+      .notEmpty()
+      .withMessage("Message is required.")
+      .isLength({ min: 10, max: 2000 })
+      .withMessage("Message must be between 10 and 2000 characters."),
+  ],
+  submitContactMessage,
+);
+
+// Allow employees and owners to view contact messages
+router.get(
+  "/dashboard/employee/contact-messages",
+  requireRole("employee", "owner"),
+  employeeContactMessages,
+);
 
 // Account routes
 router.get("/account/register", showRegistration);
