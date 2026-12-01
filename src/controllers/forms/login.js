@@ -3,9 +3,7 @@ import { getUserByEmail } from "../../models/users/users.js";
 
 // Display the Login form
 const showLogin = (req, res) => {
-  const message = req.query.registered
-    ? "Your account was created. Please log in."
-    : null;
+  const message = null;
 
   res.render("forms/login/form", {
     title: "Log In",
@@ -21,32 +19,23 @@ const loginUser = async (req, res, next) => {
     const password = req.body.password || "";
 
     if (!email || !password) {
-      return res.status(400).render("forms/login/form", {
-        title: "Log In",
-        errors: ["Email and password are required."],
-        message: null,
-      });
+      req.flash("error", "Email and password are required.");
+      return res.redirect("/account/login");
     }
 
     const user = await getUserByEmail(email);
 
     // Use one generic error for invalid credentials
     if (!user) {
-      return res.status(401).render("forms/login/form", {
-        title: "Log In",
-        errors: ["Email or password is incorrect."],
-        message: null,
-      });
+      req.flash("error", "Email or password is incorrect.");
+      return res.redirect("/account/login");
     }
 
     const passwordMatches = await bcrypt.compare(password, user.passwordHash);
 
     if (!passwordMatches) {
-      return res.status(401).render("forms/login/form", {
-        title: "Log In",
-        errors: ["Email or password is incorrect."],
-        message: null,
-      });
+      req.flash("error", "Email or password is incorrect.");
+      return res.redirect("/account/login");
     }
 
     // Regenerate the session after successful authentication
@@ -69,6 +58,7 @@ const loginUser = async (req, res, next) => {
           return next(saveError);
         }
 
+        req.flash("success", `Welcome, ${user.firstName}!`);
         res.redirect("/");
       });
     });

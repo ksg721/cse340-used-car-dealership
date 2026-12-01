@@ -43,30 +43,20 @@ const registerUser = async (req, res, next) => {
     }
 
     if (errors.length > 0) {
-      return res.status(400).render("forms/registration/form", {
-        title: "Create an Account",
-        errors,
-        formData: {
-          firstName,
-          lastName,
-          email,
-        },
+      errors.forEach((error) => {
+        req.flash("error", error);
       });
+
+      return res.redirect("/account/register");
     }
 
     // Prevent duplicate email addresses
     const existingUser = await getUserByEmail(email);
 
     if (existingUser) {
-      return res.status(400).render("forms/registration/form", {
-        title: "Create an Account",
-        errors: ["An account with that email already exists."],
-        formData: {
-          firstName,
-          lastName,
-          email,
-        },
-      });
+      req.flash("error", "An account with that email already exists.");
+
+      return res.redirect("/account/register");
     }
 
     // Store only a bcrypt password hash
@@ -81,7 +71,12 @@ const registerUser = async (req, res, next) => {
     });
 
     // Send the new user to the Login page
-    res.redirect("/account/login?registered=true");
+    req.flash(
+      "success",
+      "Your account was created. Please log in to continue.",
+    );
+
+    res.redirect("/account/login");
   } catch (error) {
     next(error);
   }
