@@ -1,0 +1,74 @@
+/* Contact form layout. */
+.contact-page {
+  display: flex;
+  justify-content: center;
+}
+
+/* Contact form card. */
+.contact-card {
+  width: min(100%, 680px);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.contact-card h1 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+/* Contact submission list. */
+.contact-message-list {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.contact-message-card {
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.contact-message-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.contact-message-header h2 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.contact-message-status {
+  padding: 0.35rem 0.7rem;
+  border-radius: 999px;
+  background: var(--navy-light);
+  color: var(--surface);
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.contact-message-body {
+  white-space: pre-wrap;
+}
+
+.contact-message-date {
+  margin-bottom: 0;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 600px) {
+  .contact-card,
+  .contact-message-card {
+    padding: 1.25rem;
+  }
+}

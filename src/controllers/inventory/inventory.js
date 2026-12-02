@@ -5,6 +5,7 @@ import {
 } from "../../models/inventory/inventory.js";
 import { getAllCategories } from "../../models/inventory/categories.js";
 import { getImagesByVehicleId } from "../../models/inventory/vehicle-images.js";
+import { getReviewsByVehicleId } from "../../models/forms/review.js";
 
 // Display all available vehicles
 const inventoryList = async (req, res, next) => {
@@ -76,9 +77,10 @@ const vehicleDetail = async (req, res, next) => {
       return next(error);
     }
 
-    const [vehicle, images] = await Promise.all([
+    const [vehicle, images, reviews] = await Promise.all([
       getVehicleById(vehicleId),
       getImagesByVehicleId(vehicleId),
+      getReviewsByVehicleId(vehicleId),
     ]);
 
     // If selected vehicle does not exist then 404
@@ -92,6 +94,7 @@ const vehicleDetail = async (req, res, next) => {
       title: `${vehicle.year} ${vehicle.make} ${vehicle.model}`,
       vehicle,
       images,
+      reviews,
     });
   } catch (error) {
     next(error);

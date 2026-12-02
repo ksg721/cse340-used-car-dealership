@@ -1,0 +1,48 @@
+<%- include("../../partials/header") %>
+
+<main class="review-page">
+  <section class="review-card">
+    <h1>Edit Review</h1>
+
+    <form action="/reviews/<%= review.reviewId %>/edit" method="POST">
+      <div class="form-field">
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating" required>
+          <option value="5" <%= review.rating === 5 ? "selected" : "" %>>
+            5 - Excellent
+          </option>
+          <option value="4" <%= review.rating === 4 ? "selected" : "" %>>
+            4 - Good
+          </option>
+          <option value="3" <%= review.rating === 3 ? "selected" : "" %>>
+            3 - Average
+          </option>
+          <option value="2" <%= review.rating === 2 ? "selected" : "" %>>
+            2 - Poor
+          </option>
+          <option value="1" <%= review.rating === 1 ? "selected" : "" %>>
+            1 - Very Poor
+          </option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="reviewText">Review</label>
+        <textarea
+          id="reviewText"
+          name="reviewText"
+          rows="7"
+          minlength="10"
+          maxlength="2000"
+          required
+        ><%= review.reviewText %></textarea>
+      </div>
+
+      <button class="button" type="submit">
+        Save Changes
+      </button>
+    </form>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>

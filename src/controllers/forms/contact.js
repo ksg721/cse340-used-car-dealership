@@ -19,6 +19,7 @@ const submitContactMessage = async (req, res, next) => {
     errors.array().forEach((error) => {
       req.flash("error", error.msg);
     });
+
     return res.redirect("/contact");
   }
 
@@ -40,13 +41,13 @@ const submitContactMessage = async (req, res, next) => {
   }
 };
 
-// Retrieve contact messages for employees
+// Display contact messages for employees and owners
 const employeeContactMessages = async (req, res, next) => {
   try {
-    const getAllContactMessages = await getAllContactMessages();
+    const contactMessages = await getAllContactMessages();
 
-    res.render("forms/contact/response", {
-      title: "Contact Message",
+    res.render("forms/contact/responses", {
+      title: "Contact Messages",
       contactMessages,
     });
   } catch (error) {

@@ -86,6 +86,66 @@
         <p><%= vehicle.description %></p>
       </section>
     <% } %>
+
+    <section class="reviews-section" aria-labelledby="reviews-heading">
+      <div class="section-heading">
+        <h2 id="reviews-heading">Customer Reviews</h2>
+
+        <% if (currentUser) { %>
+          <a class="button" href="/inventory/<%= vehicle.vehicleId %>/reviews/new">
+            Write a Review
+          </a>
+        <% } else { %>
+          <p>
+            <a href="/account/login">Log in</a> to write a review.
+          </p>
+        <% } %>
+      </div>
+
+      <% if (!reviews || reviews.length === 0) { %>
+        <p>No reviews have been submitted for this vehicle yet.</p>
+      <% } else { %>
+        <div class="reviews-list">
+          <% reviews.forEach((review) => { %>
+            <article class="review-item">
+              <div class="review-item-header">
+                <h3>
+                  <%= review.firstName %> <%= review.lastName %>
+                </h3>
+
+                <span class="review-rating">
+                  <%= review.rating %> / 5
+                </span>
+              </div>
+
+              <p><%= review.reviewText %></p>
+
+              <p class="review-date">
+                Posted:
+                <%= new Date(review.createdAt).toLocaleDateString() %>
+              </p>
+
+              <% if (currentUser && currentUser.userId === review.userId) { %>
+                <div class="review-actions">
+                  <a href="/reviews/<%= review.reviewId %>/edit">
+                    Edit
+                  </a>
+
+                  <form
+                    action="/reviews/<%= review.reviewId %>/delete"
+                    method="POST"
+                  >
+                    <button class="button button-danger" type="submit">
+                      Delete
+                    </button>
+                  </form>
+                </div>
+              <% } %>
+            </article>
+          <% }); %>
+        </div>
+      <% } %>
+    </section>
   </article>
 </main>
 

@@ -1,15 +1,20 @@
 <%- include("../../partials/header") %>
 
-<main class="dashboard-page">
+<main class="contact-responses-page">
   <h1><%= title %></h1>
 
   <% if (contactMessages.length === 0) { %>
     <p>No contact messages have been submitted.</p>
   <% } else { %>
-    <div class="vehicle-grid">
+    <div class="contact-message-list">
       <% contactMessages.forEach((contactMessage) => { %>
-        <article class="vehicle-card">
-          <h2><%= contactMessage.subject %></h2>
+        <article class="contact-message-card">
+          <div class="contact-message-header">
+            <h2><%= contactMessage.subject %></h2>
+            <span class="contact-message-status">
+              <%= contactMessage.status %>
+            </span>
+          </div>
 
           <p>
             <strong>Name:</strong>
@@ -21,18 +26,13 @@
             <%= contactMessage.email %>
           </p>
 
-          <p>
-            <strong>Status:</strong>
-            <%= contactMessage.status %>
-          </p>
-
-          <p>
+          <p class="contact-message-body">
             <strong>Message:</strong>
             <%= contactMessage.message %>
           </p>
 
-          <p>
-            <strong>Submitted:</strong>
+          <p class="contact-message-date">
+            Submitted:
             <%= new Date(contactMessage.createdAt).toLocaleString() %>
           </p>
         </article>

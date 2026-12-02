@@ -1,0 +1,93 @@
+/* Review form layout. */
+.review-page {
+  display: flex;
+  justify-content: center;
+}
+
+.review-card {
+  width: min(100%, 680px);
+  padding: 2rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.review-card h1 {
+  margin-top: 0;
+  color: var(--navy);
+}
+
+/* Review display layout. */
+.reviews-section {
+  margin-top: 2.5rem;
+}
+
+.reviews-list {
+  display: grid;
+  gap: 1rem;
+}
+
+.review-item {
+  padding: 1.25rem;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--background);
+}
+
+.review-item-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.review-item-header h3 {
+  margin: 0;
+  color: var(--navy);
+}
+
+.review-rating {
+  color: var(--gold-dark);
+  font-weight: 700;
+}
+
+.review-date {
+  margin-bottom: 0;
+  color: var(--muted-text);
+  font-size: 0.9rem;
+}
+
+.review-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.review-actions form {
+  margin: 0;
+}
+
+.button-danger {
+  border-color: #a32929;
+  background: #a32929;
+  color: var(--surface);
+}
+
+.button-danger:hover {
+  border-color: #7d1e1e;
+  background: #7d1e1e;
+}
+
+.review-moderation-text {
+  white-space: pre-wrap;
+}
+
+@media (max-width: 600px) {
+  .review-card {
+    padding: 1.25rem;
+  }
+}

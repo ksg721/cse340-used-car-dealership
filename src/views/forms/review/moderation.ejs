@@ -1,0 +1,51 @@
+<%- include("../../partials/header") %>
+
+<main class="review-moderation-page">
+  <h1><%= title %></h1>
+
+  <% if (pendingReviews.length === 0) { %>
+    <p>There are no reviews waiting for approval.</p>
+  <% } else { %>
+    <div class="reviews-list">
+      <% pendingReviews.forEach((review) => { %>
+        <article class="review-item">
+          <div class="review-item-header">
+            <h2><%= review.make %> <%= review.model %></h2>
+            <span class="review-rating"><%= review.rating %> / 5</span>
+          </div>
+
+          <p>
+            <strong>Submitted by:</strong>
+            <%= review.email %>
+          </p>
+
+          <p class="review-moderation-text">
+            <%= review.reviewText %>
+          </p>
+
+          <div class="review-actions">
+            <form
+              action="/dashboard/employee/reviews/<%= review.reviewId %>/approve"
+              method="POST"
+            >
+              <button class="button" type="submit">
+                Approve
+              </button>
+            </form>
+
+            <form
+              action="/dashboard/employee/reviews/<%= review.reviewId %>/delete"
+              method="POST"
+            >
+              <button class="button button-danger" type="submit">
+                Delete
+              </button>
+            </form>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  <% } %>
+</main>
+
+<%- include("../../partials/footer") %>

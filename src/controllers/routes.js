@@ -16,6 +16,16 @@ import {
   submitContactMessage,
   employeeContactMessages,
 } from "./forms/contact.js";
+import {
+  showReviewForm,
+  submitReview,
+  showEditReview,
+  updateReview,
+  deleteReview,
+  showReviewModeration,
+  approvePendingReview,
+  deleteModeratedReview,
+} from "./forms/review.js";
 
 // Create a new router instance
 const router = Router();
@@ -30,6 +40,40 @@ router.use("/inventory", (req, res, next) => {
 // Load account styles for login and registration routes.
 router.use("/account", (req, res, next) => {
   res.addStyle('<link rel="stylesheet" href="/css/account.css">');
+
+  next();
+});
+
+// Load contact styles for contact routes.
+router.use("/contact", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/contact.css">');
+
+  next();
+});
+
+// Load contact styles for employee contact messages.
+router.use("/dashboard/employee/contact-messages", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/contact.css">');
+
+  next();
+});
+
+// Load review styles for review routes.
+router.use("/reviews", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/review.css">');
+
+  next();
+});
+
+router.use("/inventory", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/review.css">');
+
+  next();
+});
+
+// Load review styles for employee moderation.
+router.use("/dashboard/employee/reviews", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/review.css">');
 
   next();
 });
@@ -98,10 +142,8 @@ router.get(
 // Account routes
 router.get("/account/register", showRegistration);
 router.post("/account/register", registerUser);
-
 router.get("/account/login", showLogin);
 router.post("/account/login", loginUser);
-
 router.post("/account/logout", logoutUser);
 
 // Require authentication for the account page
@@ -116,5 +158,58 @@ router.get(
 
 // Allow only owners to access the owner dashboard.
 router.get("/dashboard/owner", requireRole("owner"), ownerDashboard);
+
+const reviewValidation = [
+  body("rating")
+    .isInt({ min: 1, max: 5 })
+    .withMessage("Rating must be between 1 and 5."),
+
+  body("reviewText")
+    .trim()
+    .notEmpty()
+    .withMessage("Review text is required.")
+    .isLength({ min: 10, max: 2000 })
+    .withMessage("Review text must be between 10 and 2,000 characters."),
+];
+
+// Review routes for logged-in users.
+router.get("/inventory/:vehicleId/reviews/new", requireLogin, showReviewForm);
+
+router.post(
+  "/inventory/:vehicleId/reviews",
+  requireLogin,
+  reviewValidation,
+  submitReview,
+);
+
+router.get("/reviews/:reviewId/edit", requireLogin, showEditReview);
+
+router.post(
+  "/reviews/:reviewId/edit",
+  requireLogin,
+  reviewValidation,
+  updateReview,
+);
+
+router.post("/reviews/:reviewId/delete", requireLogin, deleteReview);
+
+// Employee review moderation routes.
+router.get(
+  "/dashboard/employee/reviews",
+  requireRole("employee", "owner"),
+  showReviewModeration,
+);
+
+router.post(
+  "/dashboard/employee/reviews/:reviewId/approve",
+  requireRole("employee", "owner"),
+  approvePendingReview,
+);
+
+router.post(
+  "/dashboard/employee/reviews/:reviewId/delete",
+  requireRole("employee", "owner"),
+  deleteModeratedReview,
+);
 
 export default router;

@@ -1,0 +1,39 @@
+<%- include("../../partials/header") %>
+
+<main class="review-page">
+  <section class="review-card">
+    <h1>Review <%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h1>
+
+    <form action="/inventory/<%= vehicle.vehicleId %>/reviews" method="POST">
+      <div class="form-field">
+        <label for="rating">Rating</label>
+        <select id="rating" name="rating" required>
+          <option value="">Choose a rating</option>
+          <option value="5">5 - Excellent</option>
+          <option value="4">4 - Good</option>
+          <option value="3">3 - Average</option>
+          <option value="2">2 - Poor</option>
+          <option value="1">1 - Very Poor</option>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="reviewText">Review</label>
+        <textarea
+          id="reviewText"
+          name="reviewText"
+          rows="7"
+          minlength="10"
+          maxlength="2000"
+          required
+        ></textarea>
+      </div>
+
+      <button class="button" type="submit">
+        Submit Review
+      </button>
+    </form>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>
