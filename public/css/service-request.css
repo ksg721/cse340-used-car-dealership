@@ -1,0 +1,123 @@
+.service-page {
+  width: min(100% - 2rem, 1050px);
+  margin: 2rem auto;
+}
+
+.service-card {
+  padding: 2rem;
+  background: #ffffff;
+  border: 1px solid #d9e0e7;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(22 42 64 / 10%);
+}
+
+.service-card-wide {
+  width: 100%;
+}
+
+.section-heading,
+.service-request-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-list,
+.employee-service-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.service-item,
+.employee-service-item,
+.service-summary {
+  padding: 1.25rem;
+  background: #f6f8fa;
+  border: 1px solid #d9e0e7;
+  border-radius: 0.5rem;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.service-item h2,
+.employee-service-item h2,
+.service-summary h2 {
+  margin-top: 0;
+}
+
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.service-status.submitted {
+  color: #155e75;
+  background: #cffafe;
+}
+
+.service-status.in-progress {
+  color: #854d0e;
+  background: #fef3c7;
+}
+
+.service-status.completed {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.service-update-form {
+  margin-top: 1.25rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #d9e0e7;
+}
+
+.history-list {
+  display: grid;
+  gap: 1rem;
+  padding-left: 1.5rem;
+}
+
+.history-list li {
+  padding-left: 0.35rem;
+}
+
+.history-list span {
+  margin-left: 0.5rem;
+  color: #536273;
+  font-size: 0.9rem;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 700px) {
+  .service-card {
+    padding: 1.25rem;
+  }
+
+  .section-heading,
+  .service-request-heading,
+  .service-item {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .service-item .service-status {
+    align-self: flex-start;
+  }
+}

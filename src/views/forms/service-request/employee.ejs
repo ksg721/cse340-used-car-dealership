@@ -1,0 +1,86 @@
+<%- include("../../partials/header") %>
+
+<main class="service-page">
+  <section class="service-card service-card-wide">
+    <h1><%= title %></h1>
+
+    <p>Review submitted service requests and update their workflow status.</p>
+
+    <% if (serviceRequests.length === 0) { %>
+      <p>No service requests have been submitted.</p>
+    <% } else { %>
+      <div class="employee-service-list">
+        <% serviceRequests.forEach((serviceRequest) => { %>
+          <article class="employee-service-item">
+            <div class="service-request-heading">
+              <div>
+                <h2><%= serviceRequest.serviceType %></h2>
+                <p>
+                  <strong>Customer:</strong>
+                  <%= serviceRequest.firstName %> <%= serviceRequest.lastName %>
+                  (<%= serviceRequest.email %>)
+                </p>
+                <p>
+                  <strong>Vehicle:</strong>
+                  <% if (serviceRequest.year) { %>
+                    <%= serviceRequest.year %>
+                    <%= serviceRequest.make %>
+                    <%= serviceRequest.model %>
+                  <% } else { %>
+                    Vehicle information unavailable
+                  <% } %>
+                </p>
+              </div>
+
+              <span class="service-status <%= serviceRequest.status.toLowerCase().replaceAll(' ', '-') %>">
+                <%= serviceRequest.status %>
+              </span>
+            </div>
+
+            <p><strong>Request Details:</strong></p>
+            <p><%= serviceRequest.description %></p>
+
+            <form
+              action="/dashboard/employee/service-requests/<%= serviceRequest.serviceRequestId %>/update"
+              method="POST"
+              class="service-update-form"
+            >
+              <div class="form-field">
+                <label for="status-<%= serviceRequest.serviceRequestId %>">
+                  Status
+                </label>
+                <select
+                  id="status-<%= serviceRequest.serviceRequestId %>"
+                  name="status"
+                  required
+                >
+                  <option value="Submitted" <%= serviceRequest.status === "Submitted" ? "selected" : "" %>>Submitted</option>
+                  <option value="In Progress" <%= serviceRequest.status === "In Progress" ? "selected" : "" %>>In Progress</option>
+                  <option value="Completed" <%= serviceRequest.status === "Completed" ? "selected" : "" %>>Completed</option>
+                </select>
+              </div>
+
+              <div class="form-field">
+                <label for="notes-<%= serviceRequest.serviceRequestId %>">
+                  Employee Notes
+                </label>
+                <textarea
+                  id="notes-<%= serviceRequest.serviceRequestId %>"
+                  name="employeeNotes"
+                  rows="4"
+                  maxlength="2000"
+                ><%= serviceRequest.employeeNotes || "" %></textarea>
+              </div>
+
+              <button class="button" type="submit">
+                Save Update
+              </button>
+            </form>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>

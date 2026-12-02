@@ -1,0 +1,56 @@
+<%- include("../../partials/header") %>
+
+<main class="service-page">
+  <section class="service-card">
+    <h1><%= title %></h1>
+
+    <p>
+      Tell us what service your vehicle needs and our team will follow up with
+      you.
+    </p>
+
+    <form action="/account/service-requests" method="POST">
+      <div class="form-field">
+        <label for="vehicleId">Vehicle</label>
+        <select id="vehicleId" name="vehicleId" required>
+          <option value="">Select a vehicle</option>
+          <% vehicles.forEach((vehicle) => { %>
+            <option value="<%= vehicle.vehicleId %>">
+              <%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %>
+            </option>
+          <% }); %>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="serviceType">Service Type</label>
+        <input
+          type="text"
+          id="serviceType"
+          name="serviceType"
+          minlength="2"
+          maxlength="100"
+          required
+        />
+      </div>
+
+      <div class="form-field">
+        <label for="description">Description</label>
+        <textarea
+          id="description"
+          name="description"
+          rows="7"
+          minlength="10"
+          maxlength="2000"
+          required
+        ></textarea>
+      </div>
+
+      <button class="button" type="submit">
+        Submit Service Request
+      </button>
+    </form>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>

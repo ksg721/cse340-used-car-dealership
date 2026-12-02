@@ -26,6 +26,14 @@ import {
   approvePendingReview,
   deleteModeratedReview,
 } from "./forms/review.js";
+import {
+  showServiceRequestForm,
+  submitServiceRequest,
+  showUserServiceRequests,
+  showUserServiceRequest,
+  showEmployeeServiceRequests,
+  updateEmployeeServiceRequest,
+} from "./forms/service-request.js";
 
 // Create a new router instance
 const router = Router();
@@ -74,6 +82,19 @@ router.use("/inventory", (req, res, next) => {
 // Load review styles for employee moderation.
 router.use("/dashboard/employee/reviews", (req, res, next) => {
   res.addStyle('<link rel="stylesheet" href="/css/review.css">');
+
+  next();
+});
+
+// Load service-request styles for user and employee pages.
+router.use("/account/service-requests", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/service-request.css">');
+
+  next();
+});
+
+router.use("/dashboard/employee/service-requests", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/service-request.css">');
 
   next();
 });
@@ -171,6 +192,78 @@ const reviewValidation = [
     .isLength({ min: 10, max: 2000 })
     .withMessage("Review text must be between 10 and 2,000 characters."),
 ];
+
+const serviceRequestValidation = [
+  body("vehicleId")
+    .isInt({ min: 1 })
+    .withMessage("Please select a vehicle."),
+
+  body("serviceType")
+    .trim()
+    .notEmpty()
+    .withMessage("Service type is required.")
+    .isLength({ min: 2, max: 100 })
+    .withMessage("Service type must be between 2 and 100 characters."),
+
+  body("description")
+    .trim()
+    .notEmpty()
+    .withMessage("Description is required.")
+    .isLength({ min: 10, max: 2000 })
+    .withMessage("Description must be between 10 and 2,000 characters."),
+];
+
+const serviceUpdateValidation = [
+  body("status")
+    .isIn(["Submitted", "In Progress", "Completed"])
+    .withMessage("A valid service-request status is required."),
+
+  body("employeeNotes")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 2000 })
+    .withMessage("Employee notes must be 2,000 characters or fewer."),
+];
+
+// Service-request routes for logged-in users.
+router.get(
+  "/account/service-requests/new",
+  requireLogin,
+  showServiceRequestForm,
+);
+
+router.post(
+  "/account/service-requests",
+  requireLogin,
+  serviceRequestValidation,
+  submitServiceRequest,
+);
+
+router.get(
+  "/account/service-requests",
+  requireLogin,
+  showUserServiceRequests,
+);
+
+router.get(
+  "/account/service-requests/:serviceRequestId",
+  requireLogin,
+  showUserServiceRequest,
+);
+
+// Service-request routes for employees and owners.
+router.get(
+  "/dashboard/employee/service-requests",
+  requireRole("employee", "owner"),
+  showEmployeeServiceRequests,
+);
+
+router.post(
+  "/dashboard/employee/service-requests/:serviceRequestId/update",
+  requireRole("employee", "owner"),
+  serviceUpdateValidation,
+  updateEmployeeServiceRequest,
+);
 
 // Review routes for logged-in users.
 router.get("/inventory/:vehicleId/reviews/new", requireLogin, showReviewForm);

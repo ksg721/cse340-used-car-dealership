@@ -1,0 +1,69 @@
+<%- include("../../partials/header") %>
+
+<main class="service-page">
+  <section class="service-card">
+    <a class="back-link" href="/account/service-requests">
+      &larr; Back to My Service Requests
+    </a>
+
+    <h1><%= title %></h1>
+
+    <div class="service-summary">
+      <h2><%= serviceRequest.serviceType %></h2>
+
+      <p>
+        <strong>Vehicle:</strong>
+        <% if (serviceRequest.year) { %>
+          <%= serviceRequest.year %>
+          <%= serviceRequest.make %>
+          <%= serviceRequest.model %>
+        <% } else { %>
+          Vehicle information unavailable
+        <% } %>
+      </p>
+
+      <p>
+        <strong>Status:</strong>
+        <span class="service-status <%= serviceRequest.status.toLowerCase().replaceAll(' ', '-') %>">
+          <%= serviceRequest.status %>
+        </span>
+      </p>
+
+      <p>
+        <strong>Submitted:</strong>
+        <%= new Date(serviceRequest.submittedAt).toLocaleDateString() %>
+      </p>
+
+      <p><strong>Request Details:</strong></p>
+      <p><%= serviceRequest.description %></p>
+
+      <% if (serviceRequest.employeeNotes) { %>
+        <p><strong>Employee Notes:</strong></p>
+        <p><%= serviceRequest.employeeNotes %></p>
+      <% } %>
+    </div>
+
+    <h2>Status History</h2>
+
+    <% if (history.length === 0) { %>
+      <p>No status history is available.</p>
+    <% } else { %>
+      <ol class="history-list">
+        <% history.forEach((entry) => { %>
+          <li>
+            <strong><%= entry.newStatus %></strong>
+            <span>
+              <%= new Date(entry.changedAt).toLocaleDateString() %>
+            </span>
+
+            <% if (entry.note) { %>
+              <p><%= entry.note %></p>
+            <% } %>
+          </li>
+        <% }); %>
+      </ol>
+    <% } %>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>

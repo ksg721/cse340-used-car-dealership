@@ -1,0 +1,57 @@
+<%- include("../../partials/header") %>
+
+<main class="service-page">
+  <section class="service-card">
+    <div class="section-heading">
+      <div>
+        <h1><%= title %></h1>
+        <p>Review the service requests submitted from your account.</p>
+      </div>
+
+      <a class="button" href="/account/service-requests/new">
+        Request Service
+      </a>
+    </div>
+
+    <% if (serviceRequests.length === 0) { %>
+      <p>You have not submitted any service requests yet.</p>
+    <% } else { %>
+      <div class="service-list">
+        <% serviceRequests.forEach((serviceRequest) => { %>
+          <article class="service-item">
+            <div>
+              <h2>
+                <%= serviceRequest.serviceType %>
+              </h2>
+
+              <p>
+                <strong>Vehicle:</strong>
+                <% if (serviceRequest.year) { %>
+                  <%= serviceRequest.year %>
+                  <%= serviceRequest.make %>
+                  <%= serviceRequest.model %>
+                <% } else { %>
+                  Vehicle information unavailable
+                <% } %>
+              </p>
+
+              <p>
+                <strong>Submitted:</strong>
+                <%= new Date(serviceRequest.submittedAt).toLocaleDateString() %>
+              </p>
+            </div>
+
+            <div class="service-status <%= serviceRequest.status.toLowerCase().replaceAll(' ', '-') %>">
+              <span><%= serviceRequest.status %></span>
+              <a href="/account/service-requests/<%= serviceRequest.serviceRequestId %>">
+                View Details
+              </a>
+            </div>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </section>
+</main>
+
+<%- include("../../partials/footer") %>
