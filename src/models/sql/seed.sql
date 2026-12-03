@@ -13,14 +13,14 @@ VALUES
         'Site',
         'Owner',
         'owner@usedcars.test',
-        '$2b$12$IRGYk19zWma8Jc4zkP0F6uJixs/o7fKawmxadUkdqEFTQ0KB0u9SW',
+        '$2b$12$j8JB6urDXWWFRkBGV.ZUOOmmaeavglJ6UuYlCAE9u6Sa7c1eySx8i',
         'owner'
     ),
     (
         'Service',
         'Employee',
         'employee@usedcars.test',
-        '$2b$12$LFrQLvgGF1cKZ.qX/QFxG.ljTsMZXNPx4KE/cmOMvXHojBfcqRG9q',
+        '$2b$12$j8JB6urDXWWFRkBGV.ZUOOmmaeavglJ6UuYlCAE9u6Sa7c1eySx8i',
         'employee'
     ),
     (
@@ -30,7 +30,11 @@ VALUES
         '$2b$12$1uYqHyJeE0MjHkfGU0owpeN/.pGYumUzoL/Yk.l9YZx.Y7Jrlk6eC',
         'user'
     )
-ON CONFLICT (email) DO NOTHING;
+ON CONFLICT (email) DO UPDATE SET
+    first_name = EXCLUDED.first_name,
+    last_name = EXCLUDED.last_name,
+    password_hash = EXCLUDED.password_hash,
+    role = EXCLUDED.role;
 
 INSERT INTO categories (name, description)
 VALUES

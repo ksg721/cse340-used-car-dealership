@@ -8,7 +8,10 @@ import {
 import { showRegistration, registerUser } from "./forms/registration.js";
 import { showLogin, loginUser, logoutUser } from "./forms/login.js";
 import { requireLogin, requireRole } from "../middleware/auth.js";
-import { employeeDashboard } from "./dashboard/employee.js";
+import {
+  employeeDashboard,
+  updateEmployeeVehicleInformation,
+} from "./dashboard/employee.js";
 import { ownerDashboard } from "./dashboard/owner.js";
 import { body } from "express-validator";
 import {
@@ -95,6 +98,12 @@ router.use("/account/service-requests", (req, res, next) => {
 
 router.use("/dashboard/employee/service-requests", (req, res, next) => {
   res.addStyle('<link rel="stylesheet" href="/css/service-request.css">');
+
+  next();
+});
+
+router.use("/dashboard/employee", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/dashboard.css">');
 
   next();
 });
@@ -194,9 +203,7 @@ const reviewValidation = [
 ];
 
 const serviceRequestValidation = [
-  body("vehicleId")
-    .isInt({ min: 1 })
-    .withMessage("Please select a vehicle."),
+  body("vehicleId").isInt({ min: 1 }).withMessage("Please select a vehicle."),
 
   body("serviceType")
     .trim()
@@ -225,6 +232,30 @@ const serviceUpdateValidation = [
     .withMessage("Employee notes must be 2,000 characters or fewer."),
 ];
 
+const employeeVehicleValidation = [
+  body("price")
+    .isFloat({ min: 0 })
+    .withMessage("Price must be zero or greater."),
+
+  body("description")
+    .trim()
+    .notEmpty()
+    .withMessage("Description is required.")
+    .isLength({ max: 2000 })
+    .withMessage("Description must be 2,000 characters or fewer."),
+
+  body("isAvailable")
+    .isBoolean()
+    .withMessage("Availability must be true or false."),
+];
+
+router.post(
+  "/dashboard/employee/vehicles/:vehicleId/update",
+  requireRole("employee", "owner"),
+  employeeVehicleValidation,
+  updateEmployeeVehicleInformation,
+);
+
 // Service-request routes for logged-in users.
 router.get(
   "/account/service-requests/new",
@@ -239,11 +270,7 @@ router.post(
   submitServiceRequest,
 );
 
-router.get(
-  "/account/service-requests",
-  requireLogin,
-  showUserServiceRequests,
-);
+router.get("/account/service-requests", requireLogin, showUserServiceRequests);
 
 router.get(
   "/account/service-requests/:serviceRequestId",

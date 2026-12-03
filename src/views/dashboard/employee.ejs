@@ -1,29 +1,148 @@
 <%- include("../partials/header") %>
 
 <main class="dashboard-page">
-  <h1><%= title %></h1>
+  <section class="dashboard-header">
+    <div>
+      <p class="eyebrow">Operations</p>
+      <h1><%= title %></h1>
+      <p>
+        Manage dealership inventory and review customer activity from one
+        place.
+      </p>
+    </div>
 
-  <p>
-    This area is available to employees and owners.
-  </p>
+    <div class="dashboard-actions">
+      <a class="button" href="/dashboard/employee/contact-messages">
+        Contact Messages
+      </a>
+      <a class="button" href="/dashboard/employee/reviews">
+        Review Moderation
+      </a>
+      <a class="button" href="/dashboard/employee/service-requests">
+        Service Requests
+      </a>
+    </div>
+  </section>
 
-  <p>
-    <a class="button" href="/dashboard/employee/contact-messages">
-      View Contact Messages
-    </a>
-  </p>
+  <section class="dashboard-stats" aria-label="Operational totals">
+    <article class="stat-card">
+      <span class="stat-label">Total Vehicles</span>
+      <strong><%= stats.vehicleCount %></strong>
+    </article>
 
-  <p>
-    <a class="button" href="/dashboard/employee/reviews">
-      Review Moderation
-    </a>
-  </p>
+    <article class="stat-card">
+      <span class="stat-label">Available Vehicles</span>
+      <strong><%= stats.availableVehicleCount %></strong>
+    </article>
 
-  <p>
-    <a class="button" href="/dashboard/employee/service-requests">
-      Manage Service Requests
-    </a>
-  </p>
+    <article class="stat-card">
+      <span class="stat-label">Pending Reviews</span>
+      <strong><%= stats.pendingReviewCount %></strong>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">Submitted Requests</span>
+      <strong><%= stats.submittedRequestCount %></strong>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">In-progress Requests</span>
+      <strong><%= stats.inProgressRequestCount %></strong>
+    </article>
+
+    <article class="stat-card">
+      <span class="stat-label">New Contact Messages</span>
+      <strong><%= stats.unreadContactCount %></strong>
+    </article>
+  </section>
+
+  <section class="dashboard-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Inventory</p>
+        <h2>Manage Vehicles</h2>
+      </div>
+      <a href="/inventory">View Public Inventory</a>
+    </div>
+
+    <% if (vehicles.length === 0) { %>
+      <p>No vehicles are currently in the inventory.</p>
+    <% } else { %>
+      <div class="vehicle-management-list">
+        <% vehicles.forEach((vehicle) => { %>
+          <article class="vehicle-management-card">
+            <div class="vehicle-management-summary">
+              <div>
+                <p class="eyebrow"><%= vehicle.categoryName %></p>
+                <h3>
+                  <%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %>
+                </h3>
+                <p>
+                  <%= vehicle.mileage.toLocaleString() %> miles
+                  &middot;
+                  <%= vehicle.color || "Color not listed" %>
+                </p>
+              </div>
+
+              <span class="availability <%= vehicle.isAvailable ? "available" : "unavailable" %>">
+                <%= vehicle.isAvailable ? "Available" : "Unavailable" %>
+              </span>
+            </div>
+
+            <form
+              class="vehicle-management-form"
+              action="/dashboard/employee/vehicles/<%= vehicle.vehicleId %>/update"
+              method="POST"
+            >
+              <div class="form-field">
+                <label for="price-<%= vehicle.vehicleId %>">Price</label>
+                <input
+                  type="number"
+                  id="price-<%= vehicle.vehicleId %>"
+                  name="price"
+                  min="0"
+                  step="0.01"
+                  value="<%= Number(vehicle.price).toFixed(2) %>"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="description-<%= vehicle.vehicleId %>">
+                  Description
+                </label>
+                <textarea
+                  id="description-<%= vehicle.vehicleId %>"
+                  name="description"
+                  rows="4"
+                  maxlength="2000"
+                  required
+                ><%= vehicle.description || "" %></textarea>
+              </div>
+
+              <div class="form-field">
+                <label for="availability-<%= vehicle.vehicleId %>">
+                  Availability
+                </label>
+                <select
+                  id="availability-<%= vehicle.vehicleId %>"
+                  name="isAvailable"
+                  required
+                >
+                  <option value="true" <%= vehicle.isAvailable ? "selected" : "" %>>Available</option>
+                  <option value="false" <%= vehicle.isAvailable ? "" : "selected" %>>Unavailable</option>
+                </select>
+              </div>
+
+              <button class="button" type="submit">
+                Save Vehicle Changes
+              </button>
+            </form>
+          </article>
+        <% }); %>
+      </div>
+    <% } %>
+  </section>
 </main>
 
 <%- include("../partials/footer") %>
