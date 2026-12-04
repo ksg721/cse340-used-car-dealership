@@ -10,6 +10,7 @@ import { getReviewsByVehicleId } from "../../models/forms/review.js";
 // Display all available vehicles
 const inventoryList = async (req, res, next) => {
   try {
+    // Vehicles and categories are independent queries, so load them together.
     const [vehicles, categories] = await Promise.all([
       getAllVehicles(),
       getAllCategories(),
@@ -43,6 +44,7 @@ const inventoryByCategory = async (req, res, next) => {
       getAllCategories(),
     ]);
 
+    // Match the requested ID to the loaded categories for the page heading.
     const selectedCategory = categories.find(
       (category) => category.categoryId === categoryId,
     );
@@ -77,6 +79,7 @@ const vehicleDetail = async (req, res, next) => {
       return next(error);
     }
 
+    // The detail page needs all three related data sets before it can render.
     const [vehicle, images, reviews] = await Promise.all([
       getVehicleById(vehicleId),
       getImagesByVehicleId(vehicleId),

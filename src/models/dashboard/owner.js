@@ -6,6 +6,7 @@ import { getRecentActivity } from "../activity/activity.js";
 
 // Retrieve the data needed for the owner dashboard
 const getOwnerDashboardData = async () => {
+  // Independent dashboard queries can run at the same time.
   const [users, categories, vehicles, activity] = await Promise.all([
     getAllUsers(),
     getAllCategories(),
@@ -13,6 +14,7 @@ const getOwnerDashboardData = async () => {
     getRecentActivity(),
   ]);
 
+  // Add each vehicle's images before sending the combined dashboard data.
   const vehiclesWithImages = await Promise.all(
     vehicles.map(async (vehicle) => ({
       ...vehicle,

@@ -99,6 +99,7 @@ const showUserServiceRequest = async (req, res, next) => {
 
     const serviceRequest = await getServiceRequestById(serviceRequestId);
 
+    // Users may view only requests that belong to their own account.
     if (
       !serviceRequest ||
       serviceRequest.userId !== req.session.user.userId
@@ -171,6 +172,7 @@ const updateEmployeeServiceRequest = async (req, res, next) => {
       employeeNotes,
     );
 
+    // Keep a history record only when the status actually changes.
     if (existingRequest.status !== status) {
       await createServiceRequestHistory({
         serviceRequestId,
@@ -181,6 +183,7 @@ const updateEmployeeServiceRequest = async (req, res, next) => {
       });
     }
 
+    // A successful update returns the changed row from the database.
     if (updatedRequest) {
       req.flash("success", "The service request was updated.");
     }

@@ -13,6 +13,7 @@ const setupDatabase = async () => {
   const schemaSql = await readFile(schemaPath, "utf8");
 
   // Prevent the server from starting successfully with no database schema.
+  // Stop startup before running an empty schema file against the database.
   if (!schemaSql.trim()) {
     throw new Error(
       "dealership.sql is empty. Add the database schema before starting the server.",

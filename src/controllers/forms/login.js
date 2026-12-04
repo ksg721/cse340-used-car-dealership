@@ -18,6 +18,7 @@ const loginUser = async (req, res, next) => {
   try {
     const errors = validationResult(req);
 
+    // Send all validation failures back through the login form at once.
     if (!errors.isEmpty()) {
       errors.array().forEach((error) => {
         req.flash("error", error.msg);
@@ -44,6 +45,7 @@ const loginUser = async (req, res, next) => {
 
     const passwordMatches = await bcrypt.compare(password, user.passwordHash);
 
+    // Do not reveal whether the email or password was the invalid credential.
     if (!passwordMatches) {
       req.flash("error", "Email or password is incorrect.");
       return res.redirect("/account/login");

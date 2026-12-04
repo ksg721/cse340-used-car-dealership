@@ -145,6 +145,7 @@ const deleteOwnerCategory = async (req, res, next) => {
     req.flash("success", "Category deleted successfully.");
     res.redirect("/dashboard/owner");
   } catch (error) {
+    // PostgreSQL code 23503 indicates that vehicles still reference the category.
     if (error.code === "23503") {
       req.flash("error", "Categories assigned to vehicles cannot be deleted.");
       return res.redirect("/dashboard/owner");
@@ -366,6 +367,7 @@ const updateOwnerUserRole = async (req, res, next) => {
     return res.redirect("/dashboard/owner");
   }
 
+  // Do not allow the owner to remove or change their own administrative access.
   if (userId === req.session.user.userId) {
     req.flash("error", "You cannot change your own owner role.");
     return res.redirect("/dashboard/owner");

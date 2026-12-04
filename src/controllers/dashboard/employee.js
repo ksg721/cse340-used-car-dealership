@@ -28,6 +28,7 @@ const updateEmployeeVehicleInformation = async (req, res, next) => {
   const errors = validationResult(req);
   const vehicleId = Number(req.params.vehicleId);
 
+  // Reject invalid route parameters before querying the database.
   if (!Number.isInteger(vehicleId) || vehicleId <= 0) {
     const error = new Error("Invalid vehicle.");
     error.status = 404;
@@ -35,6 +36,7 @@ const updateEmployeeVehicleInformation = async (req, res, next) => {
   }
 
   if (!errors.isEmpty()) {
+    // Return validation messages through flash storage so the dashboard can display them.
     errors.array().forEach((error) => {
       req.flash("error", error.msg);
     });

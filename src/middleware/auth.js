@@ -21,6 +21,7 @@ const requireRole = (...allowedRoles) => {
     }
 
     // Redirect logged-in users without permission.
+    // Role checks use the allowed list supplied by the route definition.
     if (!allowedRoles.includes(req.session.user.role)) {
       return res.redirect("/");
     }

@@ -8,6 +8,7 @@ const cleanupExpiredSessions = async () => {
       "DELETE FROM session WHERE expire < NOW()",
     );
 
+    // Log only when expired sessions were actually removed.
     if (result.rowCount > 0) {
       console.log(`Cleaned up ${result.rowCount} expired sessions.`);
     }

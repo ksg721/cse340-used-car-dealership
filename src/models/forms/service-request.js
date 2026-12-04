@@ -204,38 +204,6 @@ const createServiceRequestHistory = async (history) => {
     history.note,
   ]);
 
-  // Retrieve one service request by ID
-  const getServiceRequestById = async (serviceRequestId) => {
-    const sql = `
-        SELECT
-            sr.service_request_id AS "serviceRequestId",
-            sr.user_id AS "userId",
-            u.first_name AS "firstName",
-            u.last_name AS "lastName",
-            u.email,
-            sr.vehicle_id AS "vehicleId",
-            v.year,
-            v.make,
-            v.model,
-            sr.service_type AS "serviceType",
-            sr.description,
-            sr.status,
-            sr.employee_notes AS "employeeNotes",
-            sr.submitted_at AS "submittedAt",
-            sr.updated_at AS "updatedAt",
-            sr.completed_at AS "completedAt"
-        FROM service_requests sr
-        JOIN users u
-            ON u.user_id = sr.user_id
-        LEFT JOIN vehicles v
-            ON v.vehicle_id = sr.vehicle_id
-        WHERE sr.service_request_id = $1;
-    `;
-
-    const result = await db.query(sql, [serviceRequestId]);
-
-    return result.rows[0] || null;
-  };
   return result.rows[0];
 };
 

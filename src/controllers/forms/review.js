@@ -97,6 +97,7 @@ const showEditReview = async (req, res, next) => {
       return next(error);
     }
 
+    // Prevent users from editing a review that belongs to someone else.
     if (review.userId !== req.session.user.userId) {
       return res.redirect("/");
     }
@@ -147,6 +148,7 @@ const deleteReview = async (req, res, next) => {
   try {
     const review = await getReviewById(Number(req.params.reviewId));
 
+    // The same ownership check protects the delete operation.
     if (!review || review.userId !== req.session.user.userId) {
       return res.redirect("/");
     }

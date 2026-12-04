@@ -6,6 +6,7 @@ const flashMiddleware = (req, res, next) => {
   const originalRedirect = res.redirect.bind(res);
 
   res.redirect = (...args) => {
+    // Save newly added messages before the redirect starts a new request.
     if (sessionNeedsSave && req.session) {
       req.session.save(() => {
         originalRedirect(...args);
@@ -17,6 +18,7 @@ const flashMiddleware = (req, res, next) => {
 
   // Set or retrieve flash messages
   req.flash = (type, message) => {
+    // Provide an empty message structure when sessions are unavailable.
     if (!req.session) {
       return type && message
         ? undefined
@@ -51,6 +53,7 @@ const flashMiddleware = (req, res, next) => {
     }
 
     // Retrieve all message types
+    // Clear the stored messages after copying them for the current response.
     const messages = req.session.flash;
 
     req.session.flash = {
