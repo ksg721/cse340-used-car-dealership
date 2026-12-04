@@ -143,6 +143,74 @@ AND NOT EXISTS (
     AND year = 2023
 );
 
+-- Add additional inventory for the vehicle listings and dashboard.
+INSERT INTO vehicles (
+    category_id,
+    year,
+    make,
+    model,
+    price,
+    mileage,
+    color,
+    description,
+    is_available,
+    is_featured
+)
+SELECT
+    categories.category_id,
+    inventory.year,
+    inventory.make,
+    inventory.model,
+    inventory.price,
+    inventory.mileage,
+    inventory.color,
+    inventory.description,
+    inventory.is_available,
+    inventory.is_featured
+FROM (
+    VALUES
+        ('Cars', 2014, 'Honda', 'Accord', 16995.00, 88400, 'Gray', 'Comfortable midsize sedan with a smooth ride and modern technology.', TRUE, FALSE),
+        ('Cars', 2010, 'Mazda', 'Mazda3', 10995.00, 126200, 'Red', 'Sporty compact car with responsive handling and a refined interior.', TRUE, FALSE),
+        ('Cars', 2026, 'Hyundai', 'Elantra', 24995.00, 1200, 'White', 'Efficient sedan with modern safety features and excellent daily practicality.', TRUE, TRUE),
+        ('Cars', 2012, 'Subaru', 'Impreza', 12995.00, 109800, 'Blue', 'All-wheel-drive compact car ready for commuting and weekend trips.', TRUE, FALSE),
+        ('Cars', 2015, 'Nissan', 'Altima', 13995.00, 96800, 'Black', 'Spacious sedan with confident highway performance and good fuel economy.', TRUE, FALSE),
+        ('Cars', 2011, 'Chevrolet', 'Malibu', 8995.00, 137500, 'Silver', 'Practical sedan with comfortable seating and a generous trunk.', TRUE, FALSE),
+        ('SUVs', 2016, 'Toyota', 'RAV4', 18995.00, 78300, 'Blue', 'Popular crossover with flexible cargo space and strong safety ratings.', TRUE, TRUE),
+        ('SUVs', 2013, 'Ford', 'Explorer', 15995.00, 112400, 'White', 'Three-row SUV with capable performance and room for the whole family.', TRUE, FALSE),
+        ('SUVs', 2014, 'Subaru', 'Outback', 16995.00, 101600, 'Green', 'Adventure-ready wagon with all-wheel drive and generous ground clearance.', TRUE, FALSE),
+        ('SUVs', 2018, 'Hyundai', 'Tucson', 17995.00, 69400, 'Gray', 'Modern compact SUV with a comfortable cabin and advanced driver assistance.', TRUE, TRUE),
+        ('SUVs', 2010, 'Jeep', 'Grand Cherokee', 11995.00, 128700, 'Black', 'Comfortable SUV with strong towing capability and an upscale interior.', TRUE, FALSE),
+        ('SUVs', 2017, 'Mazda', 'CX-5', 19995.00, 72100, 'Silver', 'Premium-feeling crossover with engaging handling and a quiet cabin.', TRUE, FALSE),
+        ('Trucks', 2009, 'Chevrolet', 'Silverado 1500', 14995.00, 146500, 'White', 'Capable full-size pickup with useful bed space and dependable power.', TRUE, FALSE),
+        ('Trucks', 2016, 'Ram', '1500', 22995.00, 104300, 'Black', 'Comfortable full-size truck with a smooth ride and impressive towing ability.', TRUE, TRUE),
+        ('Trucks', 2008, 'Toyota', 'Tacoma', 16995.00, 158600, 'Gray', 'Durable midsize pickup built for work, recreation, and off-road travel.', TRUE, FALSE),
+        ('Trucks', 2012, 'GMC', 'Sierra 1500', 17995.00, 132800, 'Blue', 'Well-equipped pickup with a strong engine and practical crew cab.', TRUE, FALSE),
+        ('Trucks', 2015, 'Nissan', 'Frontier', 17995.00, 97200, 'Orange', 'Midsize truck with confident capability and bold styling.', TRUE, TRUE),
+        ('Vans', 2017, 'Chrysler', 'Pacifica', 18995.00, 86400, 'Silver', 'Versatile family van with comfortable seating and flexible cargo space.', TRUE, FALSE),
+        ('Vans', 2011, 'Honda', 'Odyssey', 11995.00, 126900, 'White', 'Family-friendly minivan with smooth performance and thoughtful storage.', TRUE, FALSE),
+        ('Vans', 2008, 'Ford', 'Transit Connect', 9995.00, 151700, 'Blue', 'Practical compact cargo van suited for small businesses and deliveries.', TRUE, FALSE)
+) AS inventory(
+    category_name,
+    year,
+    make,
+    model,
+    price,
+    mileage,
+    color,
+    description,
+    is_available,
+    is_featured
+)
+JOIN categories
+    ON categories.name = inventory.category_name
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM vehicles
+    WHERE vehicles.year = inventory.year
+      AND vehicles.make = inventory.make
+      AND vehicles.model = inventory.model
+);
+
 INSERT INTO vehicle_images (
     vehicle_id,
     image_url,
