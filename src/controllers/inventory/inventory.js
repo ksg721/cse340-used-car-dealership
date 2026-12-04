@@ -1,19 +1,47 @@
 import {
-  getAllVehicles,
-  getVehiclesByCategory,
+  getFilteredVehicles,
   getVehicleById,
+  getInventoryFilterOptions,
 } from "../../models/inventory/inventory.js";
 import { getAllCategories } from "../../models/inventory/categories.js";
 import { getImagesByVehicleId } from "../../models/inventory/vehicle-images.js";
 import { getReviewsByVehicleId } from "../../models/forms/review.js";
 
+// Convert a query-string value into a safe positive number for filtering.
+const parseFilterNumber = (value) => {
+  if (value === undefined || value === "") {
+    return null;
+  }
+
+  const parsedValue = Number(value);
+  return Number.isFinite(parsedValue) && parsedValue >= 0 ? parsedValue : null;
+};
+
+// Collect and normalize the inventory filter values from the request URL.
+const getInventoryFilters = (query) => ({
+  make: typeof query.make === "string" ? query.make.trim() : "",
+  color: typeof query.color === "string" ? query.color.trim() : "",
+  minYear: parseFilterNumber(query.minYear),
+  maxYear: parseFilterNumber(query.maxYear),
+  minPrice: parseFilterNumber(query.minPrice),
+  maxPrice: parseFilterNumber(query.maxPrice),
+  minMileage: parseFilterNumber(query.minMileage),
+  maxMileage: parseFilterNumber(query.maxMileage),
+});
+
 // Display all available vehicles
 const inventoryList = async (req, res, next) => {
   try {
-    // Vehicles and categories are independent queries, so load them together.
-    const [vehicles, categories] = await Promise.all([
-      getAllVehicles(),
+    const filters = getInventoryFilters(req.query);
+    const filtersActive = Object.values(filters).some(
+      (value) => value !== null && value !== "",
+    );
+
+    // Inventory results, categories, and filter choices can load together.
+    const [vehicles, categories, filterOptions] = await Promise.all([
+      getFilteredVehicles(filters),
       getAllCategories(),
+      getInventoryFilterOptions(),
     ]);
 
     res.render("inventory/list", {
@@ -21,6 +49,10 @@ const inventoryList = async (req, res, next) => {
       vehicles,
       categories,
       selectedCategoryId: null,
+      filters,
+      filterOptions,
+      filterAction: "/inventory",
+      filtersActive,
     });
   } catch (error) {
     next(error);
@@ -31,6 +63,10 @@ const inventoryList = async (req, res, next) => {
 const inventoryByCategory = async (req, res, next) => {
   try {
     const categoryId = Number(req.params.categoryId);
+    const filters = getInventoryFilters(req.query);
+    const filtersActive = Object.values(filters).some(
+      (value) => value !== null && value !== "",
+    );
 
     // If category ID is not valid then 404
     if (!Number.isInteger(categoryId) || categoryId <= 0) {
@@ -39,9 +75,10 @@ const inventoryByCategory = async (req, res, next) => {
       return next(error);
     }
 
-    const [vehicles, categories] = await Promise.all([
-      getVehiclesByCategory(categoryId),
+    const [vehicles, categories, filterOptions] = await Promise.all([
+      getFilteredVehicles({ ...filters, categoryId }),
       getAllCategories(),
+      getInventoryFilterOptions(),
     ]);
 
     // Match the requested ID to the loaded categories for the page heading.
@@ -61,6 +98,10 @@ const inventoryByCategory = async (req, res, next) => {
       vehicles,
       categories,
       selectedCategoryId: categoryId,
+      filters,
+      filterOptions,
+      filterAction: `/inventory/category/${categoryId}`,
+      filtersActive,
     });
   } catch (error) {
     next(error);

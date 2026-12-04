@@ -22,6 +22,88 @@
     </nav>
   </section>
 
+  <details class="inventory-filters" <%= filtersActive ? "open" : "" %>>
+    <summary class="filter-summary">
+      <strong>Filter Inventory</strong>
+      <span class="filter-toggle">Show filters</span>
+    </summary>
+
+    <div class="filter-panel">
+      <div class="filter-heading">
+        <p>Use one or more options to narrow the available inventory.</p>
+
+        <% if (filtersActive) { %>
+          <a href="<%= selectedCategoryId === null ? '/inventory' : `/inventory/category/${selectedCategoryId}` %>">
+            Clear Filters
+          </a>
+        <% } %>
+      </div>
+
+      <form class="inventory-filter-form" action="<%= filterAction %>" method="GET">
+      <div class="form-field">
+        <label for="make">Make</label>
+        <select id="make" name="make">
+          <option value="">All makes</option>
+          <% filterOptions.makes.forEach((make) => { %>
+            <option value="<%= make %>" <%= filters.make === make ? "selected" : "" %>>
+              <%= make %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="color">Color</label>
+        <select id="color" name="color">
+          <option value="">All colors</option>
+          <% filterOptions.colors.forEach((color) => { %>
+            <option value="<%= color %>" <%= filters.color === color ? "selected" : "" %>>
+              <%= color %>
+            </option>
+          <% }) %>
+        </select>
+      </div>
+
+      <div class="form-field">
+        <label for="minYear">Year from</label>
+        <input type="number" id="minYear" name="minYear" min="1886" max="2100" value="<%= filters.minYear ?? '' %>" />
+      </div>
+
+      <div class="form-field">
+        <label for="maxYear">Year to</label>
+        <input type="number" id="maxYear" name="maxYear" min="1886" max="2100" value="<%= filters.maxYear ?? '' %>" />
+      </div>
+
+      <div class="form-field">
+        <label for="minPrice">Price from</label>
+        <input type="number" id="minPrice" name="minPrice" min="0" step="500" value="<%= filters.minPrice ?? '' %>" />
+      </div>
+
+      <div class="form-field">
+        <label for="maxPrice">Price to</label>
+        <input type="number" id="maxPrice" name="maxPrice" min="0" step="500" value="<%= filters.maxPrice ?? '' %>" />
+      </div>
+
+      <div class="form-field">
+        <label for="minMileage">Miles from</label>
+        <input type="number" id="minMileage" name="minMileage" min="0" step="5000" value="<%= filters.minMileage ?? '' %>" />
+      </div>
+
+      <div class="form-field">
+        <label for="maxMileage">Miles to</label>
+        <input type="number" id="maxMileage" name="maxMileage" min="0" step="5000" value="<%= filters.maxMileage ?? '' %>" />
+      </div>
+
+      <div class="filter-actions">
+        <button class="button" type="submit">Apply Filters</button>
+        <a class="button button-secondary" href="<%= selectedCategoryId === null ? '/inventory' : `/inventory/category/${selectedCategoryId}` %>">
+          Reset
+        </a>
+      </div>
+      </form>
+    </div>
+  </details>
+
   <section class="vehicle-list" aria-labelledby="vehicle-heading">
     <h2 id="vehicle-heading">Available Vehicles</h2>
 

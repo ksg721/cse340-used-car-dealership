@@ -28,8 +28,52 @@ const getFeaturedVehicles = async () => {
   return result.rows;
 };
 
-// Retrieve all available vehicles
-const getAllVehicles = async () => {
+// Retrieve available vehicles using optional inventory filters
+const getFilteredVehicles = async (filters = {}) => {
+  const conditions = ["v.is_available = TRUE"];
+  const parameters = [];
+
+  const addParameter = (condition, value) => {
+    parameters.push(value);
+    conditions.push(condition.replace("?", `$${parameters.length}`));
+  };
+
+  if (filters.categoryId) {
+    addParameter("v.category_id = ?", filters.categoryId);
+  }
+
+  if (filters.make) {
+    addParameter("v.make = ?", filters.make);
+  }
+
+  if (filters.color) {
+    addParameter("v.color = ?", filters.color);
+  }
+
+  if (filters.minYear) {
+    addParameter("v.year >= ?", filters.minYear);
+  }
+
+  if (filters.maxYear) {
+    addParameter("v.year <= ?", filters.maxYear);
+  }
+
+  if (filters.minPrice) {
+    addParameter("v.price >= ?", filters.minPrice);
+  }
+
+  if (filters.maxPrice) {
+    addParameter("v.price <= ?", filters.maxPrice);
+  }
+
+  if (filters.minMileage) {
+    addParameter("v.mileage >= ?", filters.minMileage);
+  }
+
+  if (filters.maxMileage) {
+    addParameter("v.mileage <= ?", filters.maxMileage);
+  }
+
   const sql = `
         SELECT
             v.vehicle_id AS "vehicleId",
@@ -47,12 +91,32 @@ const getAllVehicles = async () => {
         FROM vehicles v
         JOIN categories c
             ON c.category_id = v.category_id
-        WHERE v.is_available = TRUE
+        WHERE ${conditions.join("\n          AND ")}
         ORDER BY v.created_at DESC;
     `;
 
-  const result = await db.query(sql);
+  const result = await db.query(sql, parameters);
   return result.rows;
+};
+
+// Retrieve all available vehicles
+const getAllVehicles = async () => getFilteredVehicles();
+
+// Retrieve distinct values used by the inventory filter controls
+const getInventoryFilterOptions = async () => {
+  const sql = `
+        SELECT
+            ARRAY_AGG(DISTINCT make ORDER BY make) AS makes,
+            ARRAY_AGG(DISTINCT color ORDER BY color) FILTER (WHERE color IS NOT NULL) AS colors
+        FROM vehicles
+        WHERE is_available = TRUE;
+    `;
+
+  const result = await db.query(sql);
+  return {
+    makes: result.rows[0].makes || [],
+    colors: result.rows[0].colors || [],
+  };
 };
 
 // Retrieve all vehicles for owner management
@@ -82,32 +146,8 @@ const getAllVehiclesForManagement = async () => {
 };
 
 // Retrieve available vehicles by category
-const getVehiclesByCategory = async (categoryId) => {
-  const sql = `
-        SELECT
-            v.vehicle_id AS "vehicleId",
-            v.category_id AS "categoryId",
-            c.name AS "categoryName",
-            v.year,
-            v.make,
-            v.model,
-            v.price,
-            v.mileage,
-            v.color,
-            v.description,
-            v.is_available AS "isAvailable",
-            v.is_featured AS "isFeatured"
-        FROM vehicles v
-        JOIN categories c
-            ON c.category_id = v.category_id
-        WHERE v.category_id = $1
-          AND v.is_available = TRUE
-        ORDER BY v.created_at DESC;
-    `;
-
-  const result = await db.query(sql, [categoryId]);
-  return result.rows;
-};
+const getVehiclesByCategory = async (categoryId) =>
+  getFilteredVehicles({ categoryId });
 
 // Retrieve one vehicle by its ID
 const getVehicleById = async (vehicleId) => {
@@ -245,7 +285,9 @@ const deleteVehicle = async (vehicleId) => {
 
 export {
   getFeaturedVehicles,
+  getFilteredVehicles,
   getAllVehicles,
+  getInventoryFilterOptions,
   getAllVehiclesForManagement,
   getVehiclesByCategory,
   getVehicleById,

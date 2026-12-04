@@ -3,6 +3,114 @@
   margin-bottom: 2.5rem;
 }
 
+.inventory-filters {
+  margin-bottom: 2.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.filter-summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 3.5rem 1rem 1.25rem;
+  color: var(--navy);
+  cursor: pointer;
+  list-style: none;
+}
+
+.filter-summary::-webkit-details-marker {
+  display: none;
+}
+
+.filter-summary::after {
+  position: absolute;
+  top: 50%;
+  right: 1.25rem;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-right: 2px solid var(--teal);
+  border-bottom: 2px solid var(--teal);
+  content: "";
+  transform: translateY(-65%) rotate(45deg);
+  transition: transform 160ms ease;
+}
+
+.inventory-filters[open] .filter-summary::after {
+  transform: translateY(-35%) rotate(225deg);
+}
+
+.filter-summary strong {
+  font-size: 1.1rem;
+}
+
+.filter-toggle {
+  margin-left: auto;
+  color: var(--teal-dark);
+  font-size: 0.9rem;
+  font-weight: 800;
+}
+
+.inventory-filters[open] .filter-toggle {
+  font-size: 0;
+}
+
+.inventory-filters[open] .filter-toggle::after {
+  content: "Hide filters";
+  font-size: 0.9rem;
+}
+
+.filter-panel {
+  padding: 0 1.25rem 1.25rem;
+}
+
+.filter-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-heading p {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.inventory-filter-form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: end;
+}
+
+.inventory-filter-form .form-field {
+  margin-bottom: 0;
+}
+
+.filter-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  grid-column: 1 / -1;
+  padding-top: 0.25rem;
+}
+
+.filter-actions .button-secondary {
+  border-color: var(--border);
+  background: var(--surface-alt);
+  color: var(--navy);
+}
+
+.filter-actions .button-secondary:hover {
+  border-color: var(--navy-light);
+  background: var(--surface-alt);
+  color: var(--navy-light);
+}
+
 .vehicle-list h2,
 .category-filter h2 {
   margin-bottom: 1rem;
@@ -132,11 +240,32 @@
 }
 
 @media (max-width: 600px) {
+  .filter-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .filter-summary,
+  .filter-panel {
+    padding-right: 1rem;
+    padding-left: 1rem;
+  }
+
+  .inventory-filter-form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .vehicle-detail-header {
     display: block;
   }
 
   .vehicle-detail-header .vehicle-price {
     margin-top: 1rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .inventory-filter-form {
+    grid-template-columns: 1fr;
   }
 }

@@ -106,6 +106,10 @@ header > h1 {
   text-decoration: none;
 }
 
+.site-nav > span {
+  margin-right: auto;
+}
+
 .site-nav a:hover {
   color: #ffe6a3;
 }
@@ -336,6 +340,10 @@ footer p {
 
   .site-nav {
     justify-content: flex-start;
+  }
+
+  .site-nav > span {
+    margin-right: 0;
   }
 
   .vehicle-grid {
