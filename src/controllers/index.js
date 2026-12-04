@@ -6,7 +6,7 @@ const homePage = async (req, res, next) => {
     const featuredVehicles = await getFeaturedVehicles();
 
     res.render("home", {
-      title: "Used Car Dealership",
+      title: "Summit Select Autos",
       featuredVehicles,
       currentYear: new Date().getFullYear(),
     });

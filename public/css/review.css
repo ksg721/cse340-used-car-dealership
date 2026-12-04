@@ -8,9 +8,9 @@
   width: min(100%, 680px);
   padding: 2rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .review-card h1 {
@@ -31,8 +31,8 @@
 .review-item {
   padding: 1.25rem;
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  background: var(--background);
+  border-radius: var(--radius-md);
+  background: var(--surface-alt);
 }
 
 .review-item-header {
@@ -72,14 +72,14 @@
 }
 
 .button-danger {
-  border-color: #a32929;
-  background: #a32929;
+  border-color: var(--danger);
+  background: var(--danger);
   color: var(--surface);
 }
 
 .button-danger:hover {
-  border-color: #7d1e1e;
-  background: #7d1e1e;
+  border-color: var(--danger-dark);
+  background: var(--danger-dark);
 }
 
 .review-moderation-text {

@@ -366,3 +366,41 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Shared owner-dashboard visual treatment. */
+.owner-stat-card,
+.owner-section,
+.owner-vehicle-card {
+  border-color: var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+}
+
+.owner-section,
+.owner-vehicle-card {
+  background: var(--surface);
+}
+
+.owner-stat-card strong,
+.owner-section h2,
+.owner-vehicle-card h3,
+.category-card h3 {
+  color: var(--navy);
+}
+
+.owner-form input,
+.owner-form select,
+.owner-form textarea,
+.inline-form select {
+  border-color: #aebdca;
+  border-radius: var(--radius-sm);
+}
+
+.owner-form input:focus,
+.owner-form select:focus,
+.owner-form textarea:focus,
+.inline-form select:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgb(17 122 139 / 14%);
+  outline: none;
+}

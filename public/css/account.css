@@ -1,61 +1,80 @@
-/* Account page layout. */
 .account-page {
   display: flex;
   justify-content: center;
 }
 
-/* Registration and login cards. */
 .account-card {
-  width: min(100%, 520px);
-  padding: 2rem;
+  width: min(100%, 34rem);
+  padding: clamp(1.4rem, 4vw, 2.5rem);
   border: 1px solid var(--border);
-  border-radius: 0.75rem;
+  border-radius: var(--radius-lg);
   background: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-md);
 }
 
 .account-card h1 {
   margin-top: 0;
-  color: var(--navy);
+  margin-bottom: 0.6rem;
 }
 
-/* Form layout. */
 .form-field {
-  margin-bottom: 1.25rem;
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.15rem;
 }
 
 .form-field label {
-  display: block;
-  margin-bottom: 0.35rem;
-  font-weight: 700;
+  color: var(--navy);
+  font-weight: 800;
 }
 
-.form-field input {
+.form-field input,
+.form-field select,
+.form-field textarea {
   width: 100%;
-  padding: 0.7rem;
-  border: 1px solid #9aa8b5;
-  border-radius: 0.35rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #aebdca;
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
   font: inherit;
 }
 
-.form-field input:focus {
-  border-color: var(--navy-light);
-  outline: 3px solid rgb(33 74 120 / 20%);
+.form-field textarea {
+  min-height: 8rem;
+  resize: vertical;
 }
 
-/* Form feedback. */
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px rgb(17 122 139 / 14%);
+  outline: none;
+}
+
+.form-errors,
+.form-message {
+  margin-bottom: 1.4rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid;
+  border-left-width: 0.35rem;
+  border-radius: var(--radius-sm);
+}
+
 .form-errors {
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  border-left: 4px solid #a32929;
-  background: #fcebea;
-  color: #6d1717;
+  border-color: #f39a90;
+  background: #fff1f0;
+  color: #7a1f18;
 }
 
 .form-message {
-  margin-bottom: 1.5rem;
-  padding: 1rem;
-  border-left: 4px solid #28764a;
-  background: #e8f5ed;
-  color: #1d5736;
+  border-color: #76c69e;
+  background: #ecfdf3;
+  color: #115c3a;
+}
+
+.form-errors ul {
+  margin: 0;
+  padding-left: 1.2rem;
 }

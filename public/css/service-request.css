@@ -5,10 +5,10 @@
 
 .service-card {
   padding: 2rem;
-  background: #ffffff;
-  border: 1px solid #d9e0e7;
-  border-radius: 0.75rem;
-  box-shadow: 0 0.5rem 1.5rem rgb(22 42 64 / 10%);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .service-card-wide {
@@ -34,9 +34,9 @@
 .employee-service-item,
 .service-summary {
   padding: 1.25rem;
-  background: #f6f8fa;
-  border: 1px solid #d9e0e7;
-  border-radius: 0.5rem;
+  background: var(--surface-alt);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
 }
 
 .service-item {
@@ -64,18 +64,18 @@
 }
 
 .service-status.submitted {
-  color: #155e75;
-  background: #cffafe;
+  color: #12556b;
+  background: #dff4f6;
 }
 
 .service-status.in-progress {
-  color: #854d0e;
-  background: #fef3c7;
+  color: #704d08;
+  background: #fff3c4;
 }
 
 .service-status.completed {
-  color: #166534;
-  background: #dcfce7;
+  color: #12653e;
+  background: #e1f7ea;
 }
 
 .service-update-form {

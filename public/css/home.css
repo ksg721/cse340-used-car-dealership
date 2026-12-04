@@ -1,38 +1,54 @@
-/* Home page introduction. */
 .hero {
-  margin-bottom: 3rem;
-  padding: clamp(2rem, 5vw, 4rem);
-  border-radius: 1rem;
-  background: linear-gradient(135deg, var(--navy), var(--navy-light));
+  position: relative;
+  isolation: isolate;
+  margin-bottom: clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(2rem, 7vw, 5rem);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--navy) 0%, #174d68 58%, var(--teal) 100%);
   color: var(--surface);
-  box-shadow: var(--shadow);
+  box-shadow: var(--shadow-md);
+}
+
+.hero::after {
+  position: absolute;
+  z-index: -1;
+  right: -5rem;
+  bottom: -8rem;
+  width: 22rem;
+  height: 22rem;
+  border: 2rem solid rgb(224 165 42 / 24%);
+  border-radius: 50%;
+  content: "";
 }
 
 .hero h1 {
-  max-width: 700px;
-  margin-bottom: 1rem;
-  font-size: clamp(2rem, 5vw, 3.5rem);
+  max-width: 42rem;
+  margin: 0 0 1rem;
+  color: var(--surface);
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
 }
 
 .hero p {
-  max-width: 650px;
-  margin-bottom: 1.5rem;
-  color: #edf3f8;
-  font-size: 1.15rem;
+  max-width: 38rem;
+  margin-bottom: 1.75rem;
+  color: #e2f0f4;
+  font-size: clamp(1.05rem, 2vw, 1.25rem);
 }
 
-/* Featured vehicle section. */
+.hero .button {
+  background: var(--gold);
+  color: #251b05;
+}
+
+.hero .button:hover {
+  background: #f1bd45;
+}
+
 .featured-vehicles {
   margin-bottom: 2.5rem;
 }
 
 .featured-vehicles h2 {
   margin-bottom: 1rem;
-  color: var(--navy);
-}
-
-@media (max-width: 600px) {
-  .hero {
-    margin-bottom: 2rem;
-  }
 }

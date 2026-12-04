@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 128" role="img" aria-labelledby="logo-title logo-description">
+  <title id="logo-title">Summit Select Autos</title>
+  <desc id="logo-description">A mountain peak above a road beside the words Summit Select Autos.</desc>
+  <rect width="520" height="128" fill="none"/>
+  <g transform="translate(12 12)">
+    <path d="M8 84 46 30l22 29 17-22 35 47H8Z" fill="#117a8b"/>
+    <path d="m46 30 9 12-9 8-8-10 8-10Z" fill="#e0a52a"/>
+    <path d="M16 91h97" fill="none" stroke="#e0a52a" stroke-linecap="round" stroke-width="6"/>
+    <path d="M56 91c10-8 22-8 32 0" fill="none" stroke="#fbfaf7" stroke-linecap="round" stroke-width="3"/>
+  </g>
+  <g fill="#fff" font-family="Arial, Helvetica, sans-serif">
+    <text x="154" y="59" font-size="30" font-weight="800" letter-spacing="1">SUMMIT SELECT</text>
+    <text x="156" y="91" fill="#e0a52a" font-size="19" font-weight="700" letter-spacing="5">AUTOS</text>
+  </g>
+</svg>
