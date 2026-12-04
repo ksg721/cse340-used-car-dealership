@@ -1,5 +1,6 @@
 import bcrypt from "bcrypt";
 import { createUser, getUserByEmail } from "../../models/users/users.js";
+import { validationResult } from "express-validator";
 
 // Display the registration form
 const showRegistration = (req, res) => {
@@ -13,42 +14,20 @@ const showRegistration = (req, res) => {
 // Process a registration form submission
 const registerUser = async (req, res, next) => {
   try {
-    const firstName = req.body.firstName?.trim();
-    const lastName = req.body.lastName?.trim();
-    const email = req.body.email?.trim().toLowerCase();
-    const password = req.body.password || "";
-    const confirmPassword = req.body.confirmPassword || "";
+    const validationErrors = validationResult(req);
 
-    const errors = [];
-
-    // Validate the required registration fields
-    if (!firstName) {
-      errors.push("First name is required.");
-    }
-
-    if (!lastName) {
-      errors.push("Last name is required.");
-    }
-
-    if (!email || !email.includes("@")) {
-      errors.push("A valid email address is required.");
-    }
-
-    if (password.length < 8) {
-      errors.push("Password must be at least 8 characters long.");
-    }
-
-    if (password !== confirmPassword) {
-      errors.push("Passwords must match.");
-    }
-
-    if (errors.length > 0) {
-      errors.forEach((error) => {
-        req.flash("error", error);
+    if (!validationErrors.isEmpty()) {
+      validationErrors.array().forEach((error) => {
+        req.flash("error", error.msg);
       });
 
       return res.redirect("/account/register");
     }
+
+    const firstName = req.body.firstName?.trim();
+    const lastName = req.body.lastName?.trim();
+    const email = req.body.email?.trim().toLowerCase();
+    const password = req.body.password || "";
 
     // Prevent duplicate email addresses
     const existingUser = await getUserByEmail(email);

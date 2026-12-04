@@ -1,4 +1,5 @@
 import bcrypt from "bcrypt";
+import { validationResult } from "express-validator";
 import { getUserByEmail } from "../../models/users/users.js";
 
 // Display the Login form
@@ -15,6 +16,16 @@ const showLogin = (req, res) => {
 // Process a Login form submission
 const loginUser = async (req, res, next) => {
   try {
+    const errors = validationResult(req);
+
+    if (!errors.isEmpty()) {
+      errors.array().forEach((error) => {
+        req.flash("error", error.msg);
+      });
+
+      return res.redirect("/account/login");
+    }
+
     const email = req.body.email?.trim().toLowerCase();
     const password = req.body.password || "";
 

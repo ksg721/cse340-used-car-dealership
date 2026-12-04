@@ -52,6 +52,52 @@ import {
 // Create a new router instance
 const router = Router();
 
+const registrationValidation = [
+  body("firstName")
+    .trim()
+    .notEmpty()
+    .withMessage("First name is required.")
+    .isLength({ max: 100 })
+    .withMessage("First name must be 100 characters or fewer."),
+
+  body("lastName")
+    .trim()
+    .notEmpty()
+    .withMessage("Last name is required.")
+    .isLength({ max: 100 })
+    .withMessage("Last name must be 100 characters or fewer."),
+
+  body("email")
+    .trim()
+    .normalizeEmail()
+    .isEmail()
+    .withMessage("A valid email address is required.")
+    .isLength({ max: 255 })
+    .withMessage("Email must be 255 characters or fewer."),
+
+  body("password")
+    .isLength({ min: 8, max: 100 })
+    .withMessage("Password must be between 8 and 100 characters."),
+
+  body("confirmPassword")
+    .custom((value, { req }) => value === req.body.password)
+    .withMessage("Passwords must match."),
+];
+
+const loginValidation = [
+  body("email")
+    .trim()
+    .normalizeEmail()
+    .isEmail()
+    .withMessage("A valid email address is required."),
+
+  body("password")
+    .notEmpty()
+    .withMessage("Password is required.")
+    .isLength({ max: 100 })
+    .withMessage("Password must be 100 characters or fewer."),
+];
+
 // Load inventory styles for inventory routes.
 router.use("/inventory", (req, res, next) => {
   res.addStyle('<link rel="stylesheet" href="/css/inventory.css">');
@@ -189,9 +235,9 @@ router.get(
 
 // Account routes
 router.get("/account/register", showRegistration);
-router.post("/account/register", registerUser);
+router.post("/account/register", registrationValidation, registerUser);
 router.get("/account/login", showLogin);
-router.post("/account/login", loginUser);
+router.post("/account/login", loginValidation, loginUser);
 router.post("/account/logout", logoutUser);
 
 // Require authentication for the account page
