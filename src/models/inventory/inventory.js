@@ -55,6 +55,32 @@ const getAllVehicles = async () => {
   return result.rows;
 };
 
+// Retrieve all vehicles for owner management
+const getAllVehiclesForManagement = async () => {
+  const sql = `
+        SELECT
+            v.vehicle_id AS "vehicleId",
+            v.category_id AS "categoryId",
+            c.name AS "categoryName",
+            v.year,
+            v.make,
+            v.model,
+            v.price,
+            v.mileage,
+            v.color,
+            v.description,
+            v.is_available AS "isAvailable",
+            v.is_featured AS "isFeatured"
+        FROM vehicles v
+        JOIN categories c
+            ON c.category_id = v.category_id
+        ORDER BY v.created_at DESC;
+    `;
+
+  const result = await db.query(sql);
+  return result.rows;
+};
+
 // Retrieve available vehicles by category
 const getVehiclesByCategory = async (categoryId) => {
   const sql = `
@@ -220,6 +246,7 @@ const deleteVehicle = async (vehicleId) => {
 export {
   getFeaturedVehicles,
   getAllVehicles,
+  getAllVehiclesForManagement,
   getVehiclesByCategory,
   getVehicleById,
   createVehicle,

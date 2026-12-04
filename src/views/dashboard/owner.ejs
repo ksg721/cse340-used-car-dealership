@@ -1,11 +1,389 @@
 <%- include("../partials/header") %>
 
-<main class="dashboard-page">
-  <h1><%= title %></h1>
+<main class="owner-page">
+  <section class="owner-header">
+    <div>
+      <p class="eyebrow">Administration</p>
+      <h1><%= title %></h1>
+      <p>
+        Manage users, categories, vehicles, images, and dealership activity.
+      </p>
+    </div>
 
-  <p>
-    This area is available only to owners.
-  </p>
+    <a class="button" href="/dashboard/employee">
+      Employee Dashboard
+    </a>
+  </section>
+
+  <section class="owner-stats" aria-label="Owner dashboard totals">
+    <article class="owner-stat-card">
+      <span>Users</span>
+      <strong><%= users.length %></strong>
+    </article>
+
+    <article class="owner-stat-card">
+      <span>Categories</span>
+      <strong><%= categories.length %></strong>
+    </article>
+
+    <article class="owner-stat-card">
+      <span>Vehicles</span>
+      <strong><%= vehicles.length %></strong>
+    </article>
+
+    <article class="owner-stat-card">
+      <span>Activity Records</span>
+      <strong><%= activity.length %></strong>
+    </article>
+  </section>
+
+  <section class="owner-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Users</p>
+        <h2>User Roles</h2>
+      </div>
+    </div>
+
+    <div class="owner-table-wrapper">
+      <table class="owner-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Role</th>
+            <th>Change Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% users.forEach((user) => { %>
+            <tr>
+              <td><%= user.firstName %> <%= user.lastName %></td>
+              <td><%= user.email %></td>
+              <td><span class="role-badge <%= user.role %>"><%= user.role %></span></td>
+              <td>
+                <% if (user.userId === currentUser.userId) { %>
+                  <span class="muted-text">Current owner</span>
+                <% } else { %>
+                  <form
+                    class="inline-form"
+                    action="/dashboard/owner/users/<%= user.userId %>/role"
+                    method="POST"
+                  >
+                    <label class="sr-only" for="role-<%= user.userId %>">
+                      Role for <%= user.email %>
+                    </label>
+                    <select id="role-<%= user.userId %>" name="role">
+                      <option value="user" <%= user.role === "user" ? "selected" : "" %>>User</option>
+                      <option value="employee" <%= user.role === "employee" ? "selected" : "" %>>Employee</option>
+                      <option value="owner" <%= user.role === "owner" ? "selected" : "" %>>Owner</option>
+                    </select>
+                    <button class="button small-button" type="submit">Save</button>
+                  </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }); %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="owner-section owner-two-column">
+    <div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Inventory Setup</p>
+          <h2>Categories</h2>
+        </div>
+      </div>
+
+      <form class="owner-form" action="/dashboard/owner/categories" method="POST">
+        <h3>Create Category</h3>
+
+        <div class="form-field">
+          <label for="category-name">Name</label>
+          <input id="category-name" name="name" type="text" maxlength="100" required />
+        </div>
+
+        <div class="form-field">
+          <label for="category-description">Description</label>
+          <textarea id="category-description" name="description" rows="3" maxlength="1000"></textarea>
+        </div>
+
+        <button class="button" type="submit">Create Category</button>
+      </form>
+
+      <div class="category-list">
+        <% categories.forEach((category) => { %>
+          <article class="category-card">
+            <form class="owner-form" action="/dashboard/owner/categories/<%= category.categoryId %>/update" method="POST">
+              <h3><%= category.name %></h3>
+
+              <div class="form-field">
+                <label for="category-name-<%= category.categoryId %>">Name</label>
+                <input
+                  id="category-name-<%= category.categoryId %>"
+                  name="name"
+                  type="text"
+                  value="<%= category.name %>"
+                  maxlength="100"
+                  required
+                />
+              </div>
+
+              <div class="form-field">
+                <label for="category-description-<%= category.categoryId %>">Description</label>
+                <textarea id="category-description-<%= category.categoryId %>" name="description" rows="3" maxlength="1000"><%= category.description || "" %></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button class="button small-button" type="submit">Save</button>
+                <button class="button danger-button small-button" type="submit" formaction="/dashboard/owner/categories/<%= category.categoryId %>/delete" formnovalidate>Delete</button>
+              </div>
+            </form>
+          </article>
+        <% }); %>
+      </div>
+    </div>
+
+    <div>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Inventory</p>
+          <h2>Add Vehicle</h2>
+        </div>
+      </div>
+
+      <form class="owner-form" action="/dashboard/owner/vehicles" method="POST">
+        <div class="form-field">
+          <label for="create-category-id">Category</label>
+          <select id="create-category-id" name="categoryId" required>
+            <option value="">Select a category</option>
+            <% categories.forEach((category) => { %>
+              <option value="<%= category.categoryId %>"><%= category.name %></option>
+            <% }); %>
+          </select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="create-year">Year</label>
+            <input id="create-year" name="year" type="number" min="1886" required />
+          </div>
+          <div class="form-field">
+            <label for="create-price">Price</label>
+            <input id="create-price" name="price" type="number" min="0" step="0.01" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="create-make">Make</label>
+            <input id="create-make" name="make" type="text" maxlength="100" required />
+          </div>
+          <div class="form-field">
+            <label for="create-model">Model</label>
+            <input id="create-model" name="model" type="text" maxlength="100" required />
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="create-mileage">Mileage</label>
+            <input id="create-mileage" name="mileage" type="number" min="0" required />
+          </div>
+          <div class="form-field">
+            <label for="create-color">Color</label>
+            <input id="create-color" name="color" type="text" maxlength="50" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="create-description">Description</label>
+          <textarea id="create-description" name="description" rows="4" maxlength="2000"></textarea>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="create-available">Availability</label>
+            <select id="create-available" name="isAvailable" required>
+              <option value="true">Available</option>
+              <option value="false">Unavailable</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="create-featured">Featured</label>
+            <select id="create-featured" name="isFeatured" required>
+              <option value="false">No</option>
+              <option value="true">Yes</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="button" type="submit">Create Vehicle</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="owner-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Inventory Management</p>
+        <h2>Vehicles</h2>
+      </div>
+    </div>
+
+    <div class="owner-vehicle-list">
+      <% vehicles.forEach((vehicle) => { %>
+        <article class="owner-vehicle-card">
+          <div class="vehicle-card-header">
+            <div>
+              <p class="eyebrow"><%= vehicle.categoryName %></p>
+              <h3><%= vehicle.year %> <%= vehicle.make %> <%= vehicle.model %></h3>
+            </div>
+            <span class="availability <%= vehicle.isAvailable ? "available" : "unavailable" %>">
+              <%= vehicle.isAvailable ? "Available" : "Unavailable" %>
+            </span>
+          </div>
+
+          <form class="owner-form" action="/dashboard/owner/vehicles/<%= vehicle.vehicleId %>/update" method="POST">
+            <div class="form-grid three-column-grid">
+              <div class="form-field">
+                <label for="vehicle-category-<%= vehicle.vehicleId %>">Category</label>
+                <select id="vehicle-category-<%= vehicle.vehicleId %>" name="categoryId" required>
+                  <% categories.forEach((category) => { %>
+                    <option value="<%= category.categoryId %>" <%= category.categoryId === vehicle.categoryId ? "selected" : "" %>><%= category.name %></option>
+                  <% }); %>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="vehicle-year-<%= vehicle.vehicleId %>">Year</label>
+                <input id="vehicle-year-<%= vehicle.vehicleId %>" name="year" type="number" min="1886" value="<%= vehicle.year %>" required />
+              </div>
+              <div class="form-field">
+                <label for="vehicle-price-<%= vehicle.vehicleId %>">Price</label>
+                <input id="vehicle-price-<%= vehicle.vehicleId %>" name="price" type="number" min="0" step="0.01" value="<%= Number(vehicle.price).toFixed(2) %>" required />
+              </div>
+            </div>
+
+            <div class="form-grid three-column-grid">
+              <div class="form-field">
+                <label for="vehicle-make-<%= vehicle.vehicleId %>">Make</label>
+                <input id="vehicle-make-<%= vehicle.vehicleId %>" name="make" type="text" maxlength="100" value="<%= vehicle.make %>" required />
+              </div>
+              <div class="form-field">
+                <label for="vehicle-model-<%= vehicle.vehicleId %>">Model</label>
+                <input id="vehicle-model-<%= vehicle.vehicleId %>" name="model" type="text" maxlength="100" value="<%= vehicle.model %>" required />
+              </div>
+              <div class="form-field">
+                <label for="vehicle-mileage-<%= vehicle.vehicleId %>">Mileage</label>
+                <input id="vehicle-mileage-<%= vehicle.vehicleId %>" name="mileage" type="number" min="0" value="<%= vehicle.mileage %>" required />
+              </div>
+            </div>
+
+            <div class="form-grid three-column-grid">
+              <div class="form-field">
+                <label for="vehicle-color-<%= vehicle.vehicleId %>">Color</label>
+                <input id="vehicle-color-<%= vehicle.vehicleId %>" name="color" type="text" maxlength="50" value="<%= vehicle.color || "" %>" />
+              </div>
+              <div class="form-field">
+                <label for="vehicle-available-<%= vehicle.vehicleId %>">Availability</label>
+                <select id="vehicle-available-<%= vehicle.vehicleId %>" name="isAvailable" required>
+                  <option value="true" <%= vehicle.isAvailable ? "selected" : "" %>>Available</option>
+                  <option value="false" <%= vehicle.isAvailable ? "" : "selected" %>>Unavailable</option>
+                </select>
+              </div>
+              <div class="form-field">
+                <label for="vehicle-featured-<%= vehicle.vehicleId %>">Featured</label>
+                <select id="vehicle-featured-<%= vehicle.vehicleId %>" name="isFeatured" required>
+                  <option value="false" <%= vehicle.isFeatured ? "" : "selected" %>>No</option>
+                  <option value="true" <%= vehicle.isFeatured ? "selected" : "" %>>Yes</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="vehicle-description-<%= vehicle.vehicleId %>">Description</label>
+              <textarea id="vehicle-description-<%= vehicle.vehicleId %>" name="description" rows="4" maxlength="2000"><%= vehicle.description || "" %></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button class="button" type="submit">Save Vehicle</button>
+              <button class="button danger-button" type="submit" formaction="/dashboard/owner/vehicles/<%= vehicle.vehicleId %>/delete" formnovalidate>Delete Vehicle</button>
+            </div>
+          </form>
+
+          <div class="image-management">
+            <h4>Vehicle Images</h4>
+
+            <% if (vehicle.images.length > 0) { %>
+              <div class="image-list">
+                <% vehicle.images.forEach((image) => { %>
+                  <div class="image-item">
+                    <a href="<%= image.imageUrl %>" target="_blank" rel="noreferrer">
+                      <%= image.imageUrl %>
+                    </a>
+                    <form action="/dashboard/owner/images/<%= image.imageId %>/delete" method="POST">
+                      <button class="button danger-button small-button" type="submit">Delete</button>
+                    </form>
+                  </div>
+                <% }); %>
+              </div>
+            <% } else { %>
+              <p class="muted-text">No images have been added.</p>
+            <% } %>
+
+            <form class="image-form" action="/dashboard/owner/vehicles/<%= vehicle.vehicleId %>/images" method="POST">
+              <div class="form-grid">
+                <div class="form-field">
+                  <label for="image-url-<%= vehicle.vehicleId %>">Image URL</label>
+                  <input id="image-url-<%= vehicle.vehicleId %>" name="imageUrl" type="url" required />
+                </div>
+                <div class="form-field">
+                  <label for="image-alt-<%= vehicle.vehicleId %>">Alt Text</label>
+                  <input id="image-alt-<%= vehicle.vehicleId %>" name="altText" type="text" maxlength="255" />
+                </div>
+              </div>
+
+              <div class="form-field compact-field">
+                <label for="image-order-<%= vehicle.vehicleId %>">Display Order</label>
+                <input id="image-order-<%= vehicle.vehicleId %>" name="displayOrder" type="number" min="1" value="1" required />
+              </div>
+
+              <button class="button small-button" type="submit">Add Image</button>
+            </form>
+          </div>
+        </article>
+      <% }); %>
+    </div>
+  </section>
+
+  <section class="owner-section">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow">Audit Trail</p>
+        <h2>Recent Activity</h2>
+      </div>
+    </div>
+
+    <% if (activity.length === 0) { %>
+      <p>No activity has been recorded yet.</p>
+    <% } else { %>
+      <ol class="activity-list">
+        <% activity.forEach((entry) => { %>
+          <li>
+            <strong><%= entry.action %></strong>
+            <span><%= entry.firstName || "System" %> <%= entry.lastName || "" %></span>
+            <p><%= entry.details || "No additional details." %></p>
+            <time datetime="<%= entry.createdAt.toISOString() %>">
+              <%= new Date(entry.createdAt).toLocaleString() %>
+            </time>
+          </li>
+        <% }); %>
+      </ol>
+    <% } %>
+  </section>
 </main>
 
 <%- include("../partials/footer") %>

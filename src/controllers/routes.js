@@ -12,7 +12,18 @@ import {
   employeeDashboard,
   updateEmployeeVehicleInformation,
 } from "./dashboard/employee.js";
-import { ownerDashboard } from "./dashboard/owner.js";
+import {
+  ownerDashboard,
+  createOwnerCategory,
+  updateOwnerCategory,
+  deleteOwnerCategory,
+  createOwnerVehicle,
+  updateOwnerVehicle,
+  deleteOwnerVehicle,
+  createOwnerVehicleImage,
+  deleteOwnerVehicleImage,
+  updateOwnerUserRole,
+} from "./dashboard/owner.js";
 import { body } from "express-validator";
 import {
   showContactForm,
@@ -104,6 +115,13 @@ router.use("/dashboard/employee/service-requests", (req, res, next) => {
 
 router.use("/dashboard/employee", (req, res, next) => {
   res.addStyle('<link rel="stylesheet" href="/css/dashboard.css">');
+
+  next();
+});
+
+// Load owner styles for owner dashboard pages.
+router.use("/dashboard/owner", (req, res, next) => {
+  res.addStyle('<link rel="stylesheet" href="/css/owner.css">');
 
   next();
 });
@@ -248,6 +266,153 @@ const employeeVehicleValidation = [
     .isBoolean()
     .withMessage("Availability must be true or false."),
 ];
+
+const categoryValidation = [
+  body("name")
+    .trim()
+    .notEmpty()
+    .withMessage("Category name is required.")
+    .isLength({ min: 2, max: 100 })
+    .withMessage("Category name must be between 2 and 100 characters."),
+
+  body("description")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 1000 })
+    .withMessage("Category description must be 1,000 characters or fewer."),
+];
+
+const ownerVehicleValidation = [
+  body("categoryId")
+    .isInt({ min: 1 })
+    .withMessage("A valid category is required."),
+
+  body("year")
+    .isInt({ min: 1886 })
+    .withMessage("Vehicle year must be valid."),
+
+  body("make")
+    .trim()
+    .notEmpty()
+    .withMessage("Vehicle make is required.")
+    .isLength({ max: 100 })
+    .withMessage("Vehicle make must be 100 characters or fewer."),
+
+  body("model")
+    .trim()
+    .notEmpty()
+    .withMessage("Vehicle model is required.")
+    .isLength({ max: 100 })
+    .withMessage("Vehicle model must be 100 characters or fewer."),
+
+  body("price")
+    .isFloat({ min: 0 })
+    .withMessage("Vehicle price must be zero or greater."),
+
+  body("mileage")
+    .isInt({ min: 0 })
+    .withMessage("Vehicle mileage must be zero or greater."),
+
+  body("color")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 50 })
+    .withMessage("Vehicle color must be 50 characters or fewer."),
+
+  body("description")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 2000 })
+    .withMessage("Vehicle description must be 2,000 characters or fewer."),
+
+  body("isAvailable")
+    .isBoolean()
+    .withMessage("Availability must be true or false."),
+
+  body("isFeatured")
+    .isBoolean()
+    .withMessage("Featured status must be true or false."),
+];
+
+const imageValidation = [
+  body("imageUrl")
+    .trim()
+    .notEmpty()
+    .withMessage("Image URL is required."),
+
+  body("altText")
+    .optional({ values: "falsy" })
+    .trim()
+    .isLength({ max: 255 })
+    .withMessage("Alt text must be 255 characters or fewer."),
+
+  body("displayOrder")
+    .isInt({ min: 1 })
+    .withMessage("Display order must be at least 1."),
+];
+
+// Owner category-management routes.
+router.post(
+  "/dashboard/owner/categories",
+  requireRole("owner"),
+  categoryValidation,
+  createOwnerCategory,
+);
+
+router.post(
+  "/dashboard/owner/categories/:categoryId/update",
+  requireRole("owner"),
+  categoryValidation,
+  updateOwnerCategory,
+);
+
+router.post(
+  "/dashboard/owner/categories/:categoryId/delete",
+  requireRole("owner"),
+  deleteOwnerCategory,
+);
+
+// Owner vehicle-management routes.
+router.post(
+  "/dashboard/owner/vehicles",
+  requireRole("owner"),
+  ownerVehicleValidation,
+  createOwnerVehicle,
+);
+
+router.post(
+  "/dashboard/owner/vehicles/:vehicleId/update",
+  requireRole("owner"),
+  ownerVehicleValidation,
+  updateOwnerVehicle,
+);
+
+router.post(
+  "/dashboard/owner/vehicles/:vehicleId/delete",
+  requireRole("owner"),
+  deleteOwnerVehicle,
+);
+
+// Owner vehicle-image routes.
+router.post(
+  "/dashboard/owner/vehicles/:vehicleId/images",
+  requireRole("owner"),
+  imageValidation,
+  createOwnerVehicleImage,
+);
+
+router.post(
+  "/dashboard/owner/images/:imageId/delete",
+  requireRole("owner"),
+  deleteOwnerVehicleImage,
+);
+
+// Owner user-management route.
+router.post(
+  "/dashboard/owner/users/:userId/role",
+  requireRole("owner"),
+  updateOwnerUserRole,
+);
 
 router.post(
   "/dashboard/employee/vehicles/:vehicleId/update",

@@ -1,0 +1,368 @@
+.owner-page {
+  width: min(100% - 2rem, 1250px);
+  margin: 2rem auto;
+}
+
+.owner-header,
+.section-heading,
+.vehicle-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.owner-header {
+  align-items: flex-end;
+  margin-bottom: 2rem;
+}
+
+.owner-header h1,
+.owner-section h2,
+.owner-vehicle-card h3,
+.owner-form h3,
+.category-card h3 {
+  margin-top: 0;
+}
+
+.owner-header h1 {
+  margin-bottom: 0.5rem;
+}
+
+.owner-header p:last-child {
+  max-width: 44rem;
+  margin-bottom: 0;
+}
+
+.eyebrow {
+  margin-bottom: 0.35rem;
+  color: #49657e;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.owner-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.owner-stat-card,
+.owner-section,
+.owner-vehicle-card {
+  background: #ffffff;
+  border: 1px solid #d9e0e7;
+  border-radius: 0.75rem;
+  box-shadow: 0 0.5rem 1.5rem rgb(22 42 64 / 8%);
+}
+
+.owner-stat-card {
+  display: flex;
+  min-height: 6.5rem;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem;
+}
+
+.owner-stat-card span {
+  color: #536273;
+}
+
+.owner-stat-card strong {
+  color: #17324d;
+  font-size: 2rem;
+}
+
+.owner-section {
+  margin-bottom: 2rem;
+  padding: 1.5rem;
+}
+
+.section-heading {
+  margin-bottom: 1.25rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+}
+
+.owner-two-column {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: 2rem;
+}
+
+.owner-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.owner-form h3 {
+  margin-bottom: 0;
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.three-column-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.form-field {
+  display: grid;
+  gap: 0.4rem;
+}
+
+.form-field label {
+  color: #25384a;
+  font-weight: 700;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea,
+.inline-form select {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  color: #172b3d;
+  background: #ffffff;
+  border: 1px solid #aebdca;
+  border-radius: 0.35rem;
+  font: inherit;
+}
+
+.form-field textarea {
+  resize: vertical;
+}
+
+.category-list {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.category-card {
+  padding: 1rem;
+  background: #f6f8fa;
+  border: 1px solid #d9e0e7;
+  border-radius: 0.5rem;
+}
+
+.form-actions,
+.inline-form,
+.image-item {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.small-button {
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.danger-button {
+  background: #a12626;
+}
+
+.danger-button:hover,
+.danger-button:focus {
+  background: #7f1d1d;
+}
+
+.owner-table-wrapper {
+  overflow-x: auto;
+}
+
+.owner-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.owner-table th,
+.owner-table td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid #d9e0e7;
+  text-align: left;
+  vertical-align: middle;
+}
+
+.owner-table th {
+  color: #536273;
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.role-badge,
+.availability {
+  display: inline-block;
+  padding: 0.3rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.role-badge.owner {
+  color: #6b21a8;
+  background: #f3e8ff;
+}
+
+.role-badge.employee {
+  color: #155e75;
+  background: #cffafe;
+}
+
+.role-badge.user {
+  color: #475569;
+  background: #e2e8f0;
+}
+
+.availability.available {
+  color: #166534;
+  background: #dcfce7;
+}
+
+.availability.unavailable {
+  color: #991b1b;
+  background: #fee2e2;
+}
+
+.owner-vehicle-list {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.owner-vehicle-card {
+  padding: 1.25rem;
+  box-shadow: none;
+}
+
+.vehicle-card-header {
+  margin-bottom: 1rem;
+}
+
+.vehicle-card-header h3 {
+  margin-bottom: 0;
+}
+
+.image-management {
+  margin-top: 1.5rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #d9e0e7;
+}
+
+.image-management h4 {
+  margin-top: 0;
+}
+
+.image-list {
+  display: grid;
+  gap: 0.65rem;
+  margin-bottom: 1rem;
+}
+
+.image-item {
+  justify-content: space-between;
+  padding: 0.7rem;
+  background: #f6f8fa;
+  border: 1px solid #d9e0e7;
+  border-radius: 0.35rem;
+}
+
+.image-item a {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.image-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.compact-field {
+  max-width: 10rem;
+}
+
+.activity-list {
+  display: grid;
+  gap: 1rem;
+  margin: 0;
+  padding-left: 1.5rem;
+}
+
+.activity-list li {
+  padding-left: 0.35rem;
+}
+
+.activity-list span,
+.activity-list time {
+  margin-left: 0.5rem;
+  color: #536273;
+  font-size: 0.9rem;
+}
+
+.activity-list p {
+  margin: 0.35rem 0;
+}
+
+.muted-text {
+  color: #536273;
+  font-size: 0.9rem;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 950px) {
+  .owner-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .owner-two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .three-column-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 650px) {
+  .owner-page,
+  .owner-section {
+    width: min(100% - 1rem, 1250px);
+  }
+
+  .owner-header,
+  .section-heading,
+  .vehicle-card-header {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .owner-section {
+    padding: 1rem;
+  }
+
+  .form-grid,
+  .three-column-grid {
+    grid-template-columns: 1fr;
+  }
+}
