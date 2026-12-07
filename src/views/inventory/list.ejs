@@ -113,6 +113,14 @@
       <div class="vehicle-grid">
         <% vehicles.forEach((vehicle) => { %>
           <article class="vehicle-card">
+            <% if (vehicle.imageUrl) { %>
+              <img
+                class="vehicle-card-image"
+                src="<%= vehicle.imageUrl %>"
+                alt="<%= `${vehicle.year} ${vehicle.make} ${vehicle.model}` %>"
+              />
+            <% } %>
+
             <div class="vehicle-card-content">
               <h3>
                 <%= vehicle.year %>

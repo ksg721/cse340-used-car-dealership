@@ -61,6 +61,46 @@
   font-size: 0.9rem;
 }
 
+.contact-message-response {
+  margin-top: 1.25rem;
+  padding: 1rem;
+  border-left: 4px solid var(--teal);
+  background: var(--surface-alt);
+}
+
+.contact-message-response h3,
+.contact-response-form h3 {
+  margin-top: 0;
+}
+
+.contact-message-response p {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+}
+
+.contact-response-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.contact-response-form textarea,
+.contact-response-form select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--ink);
+  font: inherit;
+}
+
+.contact-response-form textarea {
+  resize: vertical;
+}
+
 @media (max-width: 600px) {
   .contact-card,
   .contact-message-card {

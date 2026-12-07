@@ -2,6 +2,7 @@ import { validationResult } from "express-validator";
 import {
   createContactMessage,
   getAllContactMessages,
+  updateContactMessage,
 } from "../../models/forms/contact.js";
 
 // Display the contact form
@@ -55,4 +56,54 @@ const employeeContactMessages = async (req, res, next) => {
   }
 };
 
-export { showContactForm, submitContactMessage, employeeContactMessages };
+// Process an employee response to a contact message.
+const updateEmployeeContactMessage = async (req, res, next) => {
+  const errors = validationResult(req);
+
+  if (!errors.isEmpty()) {
+    errors.array().forEach((error) => {
+      req.flash("error", error.msg);
+    });
+
+    return res.redirect("/dashboard/employee/contact-messages");
+  }
+
+  const contactMessageId = Number(req.params.contactMessageId);
+
+  // Reject invalid contact-message IDs before querying the database.
+  if (!Number.isInteger(contactMessageId) || contactMessageId <= 0) {
+    const error = new Error("Invalid contact message.");
+    error.status = 404;
+    return next(error);
+  }
+
+  try {
+    const { status, response } = req.body;
+
+    const updatedMessage = await updateContactMessage(
+      contactMessageId,
+      status,
+      response.trim(),
+    );
+
+    // Display a 404 page when the message does not exist.
+    if (!updatedMessage) {
+      const error = new Error("Contact message not found.");
+      error.status = 404;
+      return next(error);
+    }
+
+    req.flash("success", "Contact message updated successfully.");
+
+    res.redirect("/dashboard/employee/contact-messages");
+  } catch (error) {
+    next(error);
+  }
+};
+
+export {
+  showContactForm,
+  submitContactMessage,
+  employeeContactMessages,
+  updateEmployeeContactMessage,
+};

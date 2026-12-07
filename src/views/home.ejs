@@ -22,26 +22,36 @@
       <div class="vehicle-grid">
         <% featuredVehicles.forEach((vehicle) => { %>
           <article class="vehicle-card">
-            <h3>
-              <%= vehicle.year %>
-              <%= vehicle.make %>
-              <%= vehicle.model %>
-            </h3>
+            <% if (vehicle.imageUrl) { %>
+              <img
+                class="vehicle-card-image"
+                src="<%= vehicle.imageUrl %>"
+                alt="<%= `${vehicle.year} ${vehicle.make} ${vehicle.model}` %>"
+              />
+            <% } %>
 
-            <p class="vehicle-price">
-              $<%= Number(vehicle.price).toLocaleString() %>
-            </p>
+            <div class="vehicle-card-content">
+              <h3>
+                <%= vehicle.year %>
+                <%= vehicle.make %>
+                <%= vehicle.model %>
+              </h3>
 
-            <p>
-              <%= Number(vehicle.mileage).toLocaleString() %> miles
-            </p>
+              <p class="vehicle-price">
+                $<%= Number(vehicle.price).toLocaleString() %>
+              </p>
 
-            <a
-              class="button"
-              href="/inventory/<%= vehicle.vehicleId %>"
-            >
-              View Details
-            </a>
+              <p>
+                <%= Number(vehicle.mileage).toLocaleString() %> miles
+              </p>
+
+              <a
+                class="button"
+                href="/inventory/<%= vehicle.vehicleId %>"
+              >
+                View Details
+              </a>
+            </div>
           </article>
         <% }) %>
       </div>

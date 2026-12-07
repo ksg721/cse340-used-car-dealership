@@ -35,6 +35,69 @@
             Submitted:
             <%= new Date(contactMessage.createdAt).toLocaleString() %>
           </p>
+
+          <% if (contactMessage.response) { %>
+            <div class="contact-message-response">
+              <h3>Current Response</h3>
+              <p><%= contactMessage.response %></p>
+            </div>
+          <% } %>
+
+          <form
+            class="contact-response-form"
+            action="/dashboard/employee/contact-messages/<%= contactMessage.contactMessageId %>/update"
+            method="POST"
+          >
+            <h3>Respond to Customer</h3>
+
+            <label for="response-<%= contactMessage.contactMessageId %>">
+              Response
+            </label>
+
+            <textarea
+              id="response-<%= contactMessage.contactMessageId %>"
+              name="response"
+              rows="5"
+              minlength="10"
+              maxlength="2000"
+              required
+            ><%= contactMessage.response || "" %></textarea>
+
+            <label for="status-<%= contactMessage.contactMessageId %>">
+              Status
+            </label>
+
+            <select
+              id="status-<%= contactMessage.contactMessageId %>"
+              name="status"
+              required
+            >
+              <option
+                value="Received"
+                <%= contactMessage.status === "Received" ? "selected" : "" %>
+              >
+                Received
+              </option>
+
+              <option
+                value="Replied"
+                <%= contactMessage.status === "Replied" ? "selected" : "" %>
+              >
+                Replied
+              </option>
+
+              <option
+                value="Closed"
+                <%= contactMessage.status === "Closed" ? "selected" : "" %>
+              >
+                Closed
+              </option>
+            </select>
+
+            <button type="submit" class="button">
+              Save Response
+            </button>
+          </form>
         </article>
       <% }); %>
     </div>

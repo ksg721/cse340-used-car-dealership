@@ -15,7 +15,14 @@ const getFeaturedVehicles = async () => {
             v.color,
             v.description,
             v.is_available AS "isAvailable",
-            v.is_featured AS "isFeatured"
+            v.is_featured AS "isFeatured",
+            (
+                SELECT vi.image_url
+                FROM vehicle_images vi
+                WHERE vi.vehicle_id = v.vehicle_id
+                ORDER BY vi.display_order, vi.image_id
+                LIMIT 1
+            ) AS "imageUrl"
         FROM vehicles v
         JOIN categories c
             ON c.category_id = v.category_id
@@ -87,7 +94,14 @@ const getFilteredVehicles = async (filters = {}) => {
             v.color,
             v.description,
             v.is_available AS "isAvailable",
-            v.is_featured AS "isFeatured"
+            v.is_featured AS "isFeatured",
+            (
+                SELECT vi.image_url
+                FROM vehicle_images vi
+                WHERE vi.vehicle_id = v.vehicle_id
+                ORDER BY vi.display_order, vi.image_id
+                LIMIT 1
+            ) AS "imageUrl"
         FROM vehicles v
         JOIN categories c
             ON c.category_id = v.category_id

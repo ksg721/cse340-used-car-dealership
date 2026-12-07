@@ -257,6 +257,15 @@ button:hover,
   box-shadow: var(--shadow-md);
 }
 
+.vehicle-card-image {
+  display: block;
+  width: calc(100% + 2.8rem);
+  height: 190px;
+  margin: -1.4rem -1.4rem 1.25rem;
+  object-fit: cover;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+}
+
 .vehicle-card-content {
   display: flex;
   flex: 1;

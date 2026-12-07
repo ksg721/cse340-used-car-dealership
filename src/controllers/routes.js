@@ -28,6 +28,7 @@ import {
   registrationValidation,
   loginValidation,
   contactValidation,
+  contactResponseValidation,
   reviewValidation,
   serviceRequestValidation,
   serviceUpdateValidation,
@@ -40,6 +41,7 @@ import {
   showContactForm,
   submitContactMessage,
   employeeContactMessages,
+  updateEmployeeContactMessage,
 } from "./forms/contact.js";
 import {
   showReviewForm,
@@ -167,6 +169,14 @@ router.get(
   "/dashboard/employee/contact-messages",
   requireRole("employee", "owner"),
   employeeContactMessages,
+);
+
+// Allow employees and owners to respond to contact messages.
+router.post(
+  "/dashboard/employee/contact-messages/:contactMessageId/update",
+  requireRole("employee", "owner"),
+  contactResponseValidation,
+  updateEmployeeContactMessage,
 );
 
 // Account routes

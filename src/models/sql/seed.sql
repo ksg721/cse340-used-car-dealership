@@ -211,6 +211,7 @@ WHERE NOT EXISTS (
       AND vehicles.model = inventory.model
 );
 
+-- Add one reusable clipart placeholder for every seeded vehicle by category.
 INSERT INTO vehicle_images (
     vehicle_id,
     image_url,
@@ -218,60 +219,22 @@ INSERT INTO vehicle_images (
     display_order
 )
 SELECT
-    vehicle_id,
-    '/images/toyota-camry.jpg',
-    'Silver Toyota Camry',
+    v.vehicle_id,
+    CASE c.name
+        WHEN 'Cars' THEN '/images/vehicles/vehicle-placeholder-car.png'
+        WHEN 'SUVs' THEN '/images/vehicles/vehicle-placeholder-suv.png'
+        WHEN 'Trucks' THEN '/images/vehicles/vehicle-placeholder-truck.png'
+        WHEN 'Vans' THEN '/images/vehicles/vehicle-placeholder-van.png'
+    END,
+    CONCAT(v.year, ' ', v.make, ' ', v.model),
     1
-FROM vehicles
-WHERE make = 'Toyota'
-AND model = 'Camry'
-AND year = 2022
-AND NOT EXISTS (
+FROM vehicles v
+JOIN categories c
+    ON c.category_id = v.category_id
+WHERE NOT EXISTS (
     SELECT 1
-    FROM vehicle_images
-    WHERE vehicle_id = vehicles.vehicle_id
-);
-
-INSERT INTO vehicle_images (
-    vehicle_id,
-    image_url,
-    alt_text,
-    display_order
-)
-SELECT
-    vehicle_id,
-    '/images/ford-f150.jpg',
-    'Blue Ford F-150',
-    1
-FROM vehicles
-WHERE make = 'Ford'
-AND model = 'F-150'
-AND year = 2021
-AND NOT EXISTS (
-    SELECT 1
-    FROM vehicle_images
-    WHERE vehicle_id = vehicles.vehicle_id
-);
-
-INSERT INTO vehicle_images (
-    vehicle_id,
-    image_url,
-    alt_text,
-    display_order
-)
-SELECT
-    vehicle_id,
-    '/images/honda-crv.jpg',
-    'White Honda CR-V',
-    1
-FROM vehicles
-WHERE make = 'Honda'
-AND model = 'CR-V'
-AND year = 2023
-AND NOT EXISTS (
-    SELECT 1
-    FROM vehicle_images
-    WHERE vehicle_id = vehicles.vehicle_id
+    FROM vehicle_images vi
+    WHERE vi.vehicle_id = v.vehicle_id
 );
 
 -- Add starter reviews for an existing user and vehicle.

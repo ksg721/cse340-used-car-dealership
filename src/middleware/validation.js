@@ -81,6 +81,20 @@ const contactValidation = [
     .withMessage("Message must be between 10 and 2000 characters."),
 ];
 
+// Validate employee responses to contact messages.
+const contactResponseValidation = [
+  body("status")
+    .isIn(["Received", "Replied", "Closed"])
+    .withMessage("A valid contact-message status is required."),
+
+  body("response")
+    .trim()
+    .notEmpty()
+    .withMessage("A response is required.")
+    .isLength({ min: 10, max: 2000 })
+    .withMessage("The response must be between 10 and 2,000 characters."),
+];
+
 // Validate review forms.
 const reviewValidation = [
   body("rating")
@@ -235,6 +249,7 @@ export {
   registrationValidation,
   loginValidation,
   contactValidation,
+  contactResponseValidation,
   reviewValidation,
   serviceRequestValidation,
   serviceUpdateValidation,
