@@ -1,10 +1,10 @@
 .service-page {
   width: min(100% - 2rem, 1050px);
-  margin: 2rem auto;
+  margin: 0 auto;
 }
 
 .service-card {
-  padding: 2rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-lg);
@@ -37,6 +37,12 @@
   background: var(--surface-alt);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+}
+
+.service-item:hover,
+.employee-service-item:hover {
+  border-color: #b8cbd4;
+  box-shadow: var(--shadow-sm);
 }
 
 .service-item {
@@ -82,6 +88,10 @@
   margin-top: 1.25rem;
   padding-top: 1.25rem;
   border-top: 1px solid #d9e0e7;
+}
+
+.service-update-form .form-field {
+  margin-bottom: 1rem;
 }
 
 .history-list {

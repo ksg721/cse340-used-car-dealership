@@ -1,6 +1,6 @@
 .owner-page {
   width: min(100% - 2rem, 1250px);
-  margin: 2rem auto;
+  margin: 0 auto;
 }
 
 .owner-header,

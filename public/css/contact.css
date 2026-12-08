@@ -16,6 +16,11 @@
   margin-top: 0;
 }
 
+.contact-card > p {
+  margin-top: 0;
+  color: var(--ink-soft);
+}
+
 .contact-message-list {
   display: grid;
   gap: 1.25rem;
@@ -27,6 +32,11 @@
   border-radius: var(--radius-md);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
+}
+
+.contact-message-card h2,
+.contact-message-card h3 {
+  color: var(--navy);
 }
 
 .contact-message-header {
